@@ -124,6 +124,7 @@
       const rong = !chu.value.trim(), v = docSo(chu.value, k);
       if (rong || hopSo(k, v)) { baoSai(k, false); ve(k); } else baoSai(k, true);
     });
+    chu.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); chu.blur(); } }); // Enter trong ô số chỉ là chốt số, không phải đi tiếp
     bo?.addEventListener('click', () => { dat(k, null); chu.focus(); });
     if (VONG.includes(k)) {
       const g = $(`.do[data-do="${k}"]`);
@@ -138,7 +139,6 @@
     e.preventDefault();
     const sai = $('[aria-invalid]', f);
     if (sai) { sai.focus(); return; }
-    if (e.submitter == null && document.activeElement?.type === 'text') { document.activeElement.blur(); return; } // bấm Enter trong ô số chỉ là chốt số
     if (!kq.tren.size && !kq.duoi.size) { location.href = 'ho-tro.html#lien-he'; return; }
     nhoSize({ tren: kq.tren.size, duoi: kq.duoi.size, lien: kq.lien.size });
     location.href = 'cua-hang.html';

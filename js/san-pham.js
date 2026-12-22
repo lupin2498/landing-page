@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const { $, $$, an, tien, khongDau, thamSo, tim, doO, hinhMon, mauBong, cucCua, chonCuc, bangCuc, oSoLuong, sizeCuaBan, nhoSize, hetSize, coAnh, goiYSize, themVaoGio, linkSp, itDong } = window.CHUNG;
-  const { bong, mauVai, CUC, DANG } = window.VE;
+  const { bong, mauVai, DANG } = window.VE;
   const { HANG, LOAI, SIZE, TIEM } = window;
 
   const sp = tim(thamSo('sp')), cho = $('#sp');
@@ -151,6 +151,7 @@
   if (g.includes('bong ram')) kh.push('<path d="M5 5H39V39H5ZM5 17L17 5M5 26L26 5"/>');
   if (g.includes('khong say')) kh.push('<path d="M5 5H39V39H5Z"/><circle cx="22" cy="22" r="12"/><path d="M3 3L41 41M41 3L3 41"/>');
   const tenDai = { ao: 'Dài áo', dam: 'Dài đầm', vay: 'Dài váy', quan: 'Dài quần', khoac: 'Dài áo', ngu: 'Dài áo' }[sp.loai];
+  const VONG = [['nguc', 'Ngực'], ['eo', 'Eo'], ['mong', 'Mông']].slice(sp.loai === 'quan' || sp.loai === 'vay' ? 1 : 0);
   $('#sp-ky').innerHTML = `<div class="khung sp-ky-luoi">
       <div class="nhan-ao">
         <h2 id="tieu-de-ky">Nhãn khâu trong ${sp.loai === 'vay' || sp.loai === 'quan' ? 'cạp' : sp.dang === 'yem' ? 'yếm' : 'cổ'}</h2>
@@ -158,9 +159,9 @@
         <dt>Có gì hay</dt><dd><ul>${sp.chiTiet.map(c => `<li>${an(c)}</li>`).join('')}</ul></dd></dl>
       </div>
       <div class="so-do"><h2>Số đo từng size</h2>
-        <table><thead><tr><th scope="col">Size</th><th scope="col">Ngực</th><th scope="col">Eo</th><th scope="col">Mông</th><th scope="col">${tenDai}</th></tr></thead>
-        <tbody>${SIZE.map(z => `<tr data-hang-size="${z.s}"><th scope="row">${z.s}</th>${['nguc', 'eo', 'mong'].map(k => `<td>${z[k].join(' - ')}</td>`).join('')}<td>${sp.dai[z.s]}</td></tr>`).join('')}</tbody></table>
-        <p>Đơn vị cm. Ngực, eo, mông là số đo trên người bạn. ${tenDai} đo trên món đồ, lệch 1 cm là bình thường. <a href="chon-size.html">Cách đo</a></p></div>
+        <table><thead><tr><th scope="col">Size</th>${VONG.map(v => `<th scope="col">${v[1]}</th>`).join('')}<th scope="col">${tenDai}</th></tr></thead>
+        <tbody>${SIZE.map(z => `<tr data-hang-size="${z.s}"><th scope="row">${z.s}</th>${VONG.map(v => `<td>${z[v[0]].join(' - ')}</td>`).join('')}<td>${sp.dai[z.s]}</td></tr>`).join('')}</tbody></table>
+        <p>Đơn vị cm. ${VONG.map(v => v[1]).join(', ').replace(/, ([^,]+)$/, ' và $1').toLowerCase().replace(/^./, c => c.toUpperCase())} là số đo trên người bạn. ${tenDai} đo trên món đồ, lệch 1 cm là bình thường. <a href="chon-size.html">Cách đo</a></p></div>
     </div>`;
 
   /* ---------- mặc cùng ---------- */

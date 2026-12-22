@@ -5,7 +5,7 @@
 .o-size button.quen { box-shadow: 0 5px 0 -2px var(--chi); }
 
 /* ---------- cửa hàng ---------- */
-.cua-dau { background: var(--bo); padding-top: clamp(20px, 3vw, 44px); overflow: clip; }
+.cua-dau { background: var(--bo); padding-top: clamp(20px, 3vw, 44px); overflow: hidden; overflow: clip; }
 .cua-ten { display: grid; grid-template-columns: auto minmax(0, 24em); justify-content: space-between; gap: 6px 40px; align-items: end; }
 .cua-ten h1 { font-size: clamp(36px, 4.6vw, 62px); }
 .cua-ten p { padding-bottom: .4em; }
@@ -44,13 +44,14 @@
 @media (max-width: 720px) {
   .cua-ten { grid-template-columns: minmax(0, 1fr); }
   .loai-day { grid-template-columns: repeat(7, 116px); padding-inline: 4px; }
+  .loai-ten { padding-inline: 10px; font-size: 15.5px; }
   .loc { padding-top: 20px; }
   .loc.mo .loc-muc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 #luoi-hang .o-mon { animation: treo-len 1.5s cubic-bezier(.36, 0, .4, 1) calc(var(--i, 0) * 45ms) backwards; }
 #luoi-hang .o:hover .o-mon { animation: dua 1.9s cubic-bezier(.36, 0, .4, 1); }
 @keyframes treo-len { 0% { transform: rotate(5deg); } 30% { transform: rotate(-3.2deg); } 55% { transform: rotate(1.9deg); } 78% { transform: rotate(-.8deg); } }
-.o-meo { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 300px; padding: 34px 24px 150px; background: linear-gradient(var(--bo) 0 calc(100% - 74px), #6FA6D6 calc(100% - 74px) calc(100% - 70px), var(--troi-dam) calc(100% - 70px) calc(100% - 26px), var(--troi) calc(100% - 26px)); overflow: clip; }
+.o-meo { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 300px; padding: 34px 24px 150px; background: linear-gradient(var(--bo) 0 calc(100% - 74px), #6FA6D6 calc(100% - 74px) calc(100% - 70px), var(--troi-dam) calc(100% - 70px) calc(100% - 26px), var(--troi) calc(100% - 26px)); overflow: hidden; overflow: clip; }
 .o-meo b { display: block; font: 400 25px/1.2 var(--to); margin-bottom: 6px; }
 .o-meo p { max-width: 19em; }
 .o-meo .meo { position: absolute; right: 22px; bottom: 12px; width: 104px; }
@@ -72,7 +73,7 @@
 /* ---------- một món ---------- */
 .sp { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr); align-items: start; }
 .sp-san { --cao-san: clamp(560px, calc(100svh - var(--dau)), 900px); align-self: stretch; background: var(--nen); transition: background-color .35s; }
-.sp-dinh { position: sticky; top: var(--dau); height: var(--cao-san); overflow: clip; }
+.sp-dinh { position: sticky; top: var(--dau); height: var(--cao-san); overflow: hidden; overflow: clip; }
 .sp-day { position: absolute; left: 0; top: 26px; width: 100%; height: 58px; overflow: visible; }
 .sp-hinh { position: absolute; inset: 0; }
 .sp-treo { --w: min(74%, calc((var(--cao-san) - 118px) * 400 / var(--cao))); position: absolute; left: 50%; top: 40px; width: var(--w); translate: -50% 0; transform-origin: 50% 24px; }
@@ -173,7 +174,7 @@ legend span { font-weight: 500; }
   .nhan-ao::before { left: 14px; } .nhan-ao::after { right: 14px; }
 }
 @media (max-width: 480px) { .so-do th, .so-do td { padding-inline: 5px; font-size: 16px; } .sl button { width: 40px; } }
-@media (min-width: 1000px) { #sp-cung .luoi, .bon { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { #sp-cung .luoi { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 721px) and (max-width: 1000px) { #sp-cung .o:nth-child(4) { display: none; } }
 
 /* ---------- hoá đơn, mép răng cưa như cắt bằng kéo zigzag ---------- */
@@ -245,7 +246,7 @@ legend span { font-weight: 500; }
 @media (max-width: 1000px) { .dat-luoi { grid-template-columns: minmax(0, 1fr); } .dat-luoi .hoa-don { position: static; } }
 @media (max-width: 560px) { .dat-o { grid-template-columns: minmax(0, 1fr); } .lua:has(i) > span { padding-right: 104px; } .hoa-don { padding-inline: 20px; } }
 
-.xong { background: var(--bo); padding-bottom: clamp(56px, 7vw, 96px); overflow: clip; }
+.xong { background: var(--bo); padding-bottom: clamp(56px, 7vw, 96px); overflow: hidden; overflow: clip; }
 .xong-day { position: relative; height: clamp(230px, 25vw, 360px); }
 .xong-day > svg { position: absolute; left: 0; top: 16px; width: 100%; height: 60px; overflow: visible; }
 .xong-day > span { --w: min(clamp(150px, 17vw, 250px), 74vw / var(--n)); position: absolute; left: calc(var(--x) * 100%); top: calc(16px + 60px * 3 * var(--x) * (1 - var(--x)) - var(--w) * .05); width: var(--w); margin-left: calc(var(--w) / -2); transform-origin: 50% 5%; animation: treo-len 1.8s cubic-bezier(.36, 0, .4, 1) calc(var(--x) * 300ms) backwards; }
@@ -323,7 +324,7 @@ legend span { font-weight: 500; }
 .do.sang path:first-child { stroke-width: 12; }
 .the-dua { transform-box: view-box; transform-origin: 6px 130px; }
 .co-hinh figcaption { margin-top: 14px; min-height: 3.1em; }
-.co-hinh figcaption span { display: block; font: 400 23px/1.35 var(--to); }
+.co-hinh figcaption span { display: block; font: 400 24px/1.35 var(--to); }
 .co-hinh figcaption b { font-weight: 400; color: var(--chi-dam); }
 .co-ket { margin-top: 18px; }
 .co-ket b { display: none; }
@@ -348,12 +349,12 @@ legend span { font-weight: 500; }
 @media (max-width: 480px) { .thuoc { --nut: 46px; } #bang-size th, #bang-size td { padding-inline: 4px; font-size: 15px; } #bang-size tbody th { font-size: 19px; } #bang-size tr.dung th { padding-left: 8px; } }
 
 /* ---------- chuyện chiếc cúc ---------- */
-.ke { position: relative; display: grid; background: var(--bo); overflow: clip; }
+.ke { position: relative; display: grid; background: var(--bo); overflow: hidden; overflow: clip; }
 .ke > * { grid-area: 1 / 1; }
 .ke-chu { width: min(31em, 48%); padding: clamp(28px, 4vw, 60px) 0 clamp(56px, 6vw, 96px); }
 .ke h1 { font-size: clamp(38px, 4.8vw, 68px); }
 .ke-chu p { margin-top: 20px; }
-.ke-hinh { position: relative; justify-self: end; width: 46vw; min-height: 100%; overflow: clip; }
+.ke-hinh { position: relative; justify-self: end; width: 46vw; min-height: 100%; overflow: hidden; overflow: clip; }
 .ke-hinh svg { position: absolute; left: 0; top: 0; width: 100%; height: auto; min-height: 100%; }
 .ke-hinh .mon { display: block; }
 .bia-khu { background: var(--hong); padding-bottom: clamp(56px, 7vw, 100px); }
@@ -387,7 +388,7 @@ legend span { font-weight: 500; }
 @media (max-width: 520px) { .khau-luoi { grid-template-columns: minmax(0, 1fr); } .khau-luoi li { display: grid; grid-template-columns: 128px minmax(0, 1fr); column-gap: 18px; } .khau-luoi li > div { grid-row: 1 / span 2; } .khau-luoi h3 { margin-top: 0; } }
 
 /* ---------- hỗ trợ ---------- */
-.hoi-dau { background: var(--tim); overflow: clip; }
+.hoi-dau { background: var(--tim); overflow: hidden; overflow: clip; }
 .hoi-dau-luoi { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
 .hoi-dau h1 { max-width: 12em; padding: clamp(26px, 4vw, 56px) 0 clamp(36px, 4vw, 60px); font-size: clamp(36px, 4.8vw, 66px); }
 #hoi-meo { flex: none; }
@@ -414,7 +415,7 @@ legend span { font-weight: 500; }
 }
 
 /* ---------- không tìm thấy trang ---------- */
-.lac-duong { background: var(--bo); padding-bottom: clamp(56px, 7vw, 96px); overflow: clip; }
+.lac-duong { background: var(--bo); padding-bottom: clamp(56px, 7vw, 96px); overflow: hidden; overflow: clip; }
 .lac-day { position: relative; height: clamp(270px, 32vw, 430px); }
 .lac-day .o-day { top: 14px; height: 44px; }
 .lac-ao { position: absolute; left: 50%; top: calc(14px + 26px); width: clamp(220px, 26vw, 360px); translate: -50% -5%; transform-origin: 50% 5%; animation: treo-len 1.8s cubic-bezier(.36, 0, .4, 1) backwards; }
@@ -426,3 +427,15 @@ legend span { font-weight: 500; }
 .lac-duong p { margin: 14px 0 26px; }
 .lac-duong .hang-nut { justify-content: center; }
 @media (prefers-reduced-motion: reduce) { .lac-ao, .lac-cuc, .xong-day > span { animation: none; } }
+
+/* ---------- màn hình hẹp ---------- */
+.so-do { min-width: 0; overflow-x: auto; }
+.hoi-lien dd { overflow-wrap: anywhere; }
+.hoi-lien .lien { display: inline-block; padding: 5px 0; margin: -5px 0; }
+@media (max-width: 420px) {
+  .so-do th, .so-do td { padding-inline: 3px; font-size: 15px; }
+  .so-do tbody th { font-size: 19px; }
+  .hoi-lien dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .hoi-lien dd + dt { margin-top: 10px; }
+}
+@media (max-width: 350px) { .sp-chot { gap: 8px; } .sp-chot .nut { padding-inline: 8px; font-size: 15px; } }

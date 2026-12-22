@@ -1,7 +1,7 @@
 /* trang-chu.js: dây phơi đung đưa, lưới hàng mới, hình mổ xẻ, ô đo size nhanh. */
 (function () {
   'use strict';
-  const { $, $$, an, tim, doO, linkSp, hinhMon, mauBong, itDong, goiYSize } = window.CHUNG;
+  const { $, $$, an, tim, doO, linkSp, hinhMon, itDong, goiYSize } = window.CHUNG;
   const { bong, cuc, cucSvg } = window.VE;
   const HANG = window.HANG;
 

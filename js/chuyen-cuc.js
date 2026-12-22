@@ -21,7 +21,7 @@
     let song = 'M8 8H232V44'; // mép dưới của dải màu lượn vỏ sò
     for (let x = 232; x > 8; x -= 16) song += `a8 8 0 0 1 -16 0`;
     return `<svg viewBox="0 0 240 212" aria-hidden="true" focusable="false"><path d="M8 8H232V204H8Z" fill="${giay}"/><path d="${song}Z" fill="${dai}"/>
-      <text x="120" y="34" text-anchor="middle" font-family="Calistoga, serif" font-size="19" fill="${toi ? '#FFF3CC' : MAN}">Tiệm Cúc</text>
+      <text x="120" y="34" text-anchor="middle" font-family="Calistoga, serif" font-size="${Math.min(19, 380 / window.TIEM.ten.length).toFixed(1)}" fill="${toi ? '#FFF3CC' : MAN}">${an(window.TIEM.ten)}</text>
       <path d="M8 8H232V204H8Z" fill="none" stroke="${MAN}" stroke-width="2.4"/>${[98, 166].map(y => `<path d="M22 ${y}H218" fill="none" stroke="${CHI}" stroke-width="2.2" stroke-dasharray="7 5"/>`).join('')}
       ${CHO.map(([x, y], i) => i === THIEU && thieu ? `<g><circle cx="${x}" cy="${y}" r="25" fill="${giay}"/><circle cx="${x}" cy="${y}" r="23" fill="none" stroke="${MAN}" stroke-opacity=".4" stroke-width="1.8" stroke-dasharray="4 4"/><path d="M${x - 5} ${y}c-3 -9 -13 -8 -13 -17M${x + 5} ${y}c1 9 12 5 12 15" fill="none" stroke="${CHI}" stroke-width="2.4" stroke-linecap="round"/></g>`
       : `<g data-cho="${i}">${cuc(k, x, y, 26, { khau: true })}</g>`).join('')}</svg>`;

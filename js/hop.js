@@ -3,7 +3,7 @@
    chạm vào chiếc nào thì chiếc đó bay sang áo và được khâu lại. */
 (function () {
   'use strict';
-  const { $, $$, an, itDong, chonCuc, cucCuaBan } = window.CHUNG;
+  const { $, an, itDong, chonCuc, cucCuaBan, goiCuc } = window.CHUNG;
   const { cuc, cucSvg, CUC, DANG } = window.VE;
   const { napHop, longHop, cuonChi, kim } = window.CANH;
   const hop = $('#hop');
@@ -45,12 +45,23 @@
   hop.innerHTML = `<svg class="hop-long" viewBox="-262 -262 524 524" role="group" aria-label="Mười hai loại cúc trong hộp">
       <circle cx="10" cy="16" r="256" fill="#3D0F24" fill-opacity=".2"/>${longHop}
       <g class="cac-vien">${vien.map((v, i) => v.k
-        ? `<g data-i="${i}" data-cuc="${v.k}"${v.dau ? ` role="button" tabindex="0" aria-label="Cúc ${an(CUC[v.k].ten)}, ${an(CUC[v.k].chat)}"` : ' aria-hidden="true"'}><ellipse cx="3" cy="5.5" rx="${v.r}" ry="${v.r}" fill="#3D0F24" fill-opacity=".24"/><g class="xoay">${cuc(v.k, 0, 0, v.r)}</g><circle class="vong" r="${v.r + 5}" fill="none" stroke="#C22C1A" stroke-width="4" stroke-dasharray="9 6"/></g>`
-        : `<g data-i="${i}"><ellipse cx="4" cy="8" rx="50" ry="50" fill="#3D0F24" fill-opacity=".28"/><g class="xoay">${cuonChi}</g></g>`).join('')}</g></svg>
+        ? `<g data-i="${i}" data-cuc="${v.k}"${v.dau ? ` role="button" tabindex="0" aria-label="${an(goiCuc(v.k).replace('c', 'C'))}, ${an(CUC[v.k].chat)}"` : ' aria-hidden="true"'}><ellipse cx="3" cy="5.5" rx="${v.r}" ry="${v.r}" fill="#3D0F24" fill-opacity=".24"/><g class="xoay">${cuc(v.k, 0, 0, v.r)}</g></g>`
+        : `<g data-i="${i}"><ellipse cx="4" cy="8" rx="50" ry="50" fill="#3D0F24" fill-opacity=".28"/><g class="xoay">${cuonChi}</g></g>`).join('')}</g><g class="noi" aria-hidden="true" pointer-events="none"></g></svg>
     <button class="hop-nap" type="button" aria-label="Mở nắp hộp bánh quy">${napHop}</button>`;
   const svg = $('.hop-long', hop), nut = vien.map((_, i) => $(`[data-i="${i}"]`, hop)), xoay = nut.map(n => $('.xoay', n));
-  const datCho = () => vien.forEach((v, i) => { nut[i].setAttribute('transform', `translate(${v.x.toFixed(1)} ${v.y.toFixed(1)})`); xoay[i].setAttribute('transform', `rotate(${v.g.toFixed(1)})`); });
+  const noi = $('.noi', svg); // bàn phím đi tới chiếc nào thì vẽ chiếc đó nổi lên trên đống cúc, kèm một vòng chỉ
+  let dangNham = -1;
+  const datNoi = () => { if (dangNham >= 0) noi.setAttribute('transform', `translate(${vien[dangNham].x.toFixed(1)} ${vien[dangNham].y.toFixed(1)})`); };
+  const datCho = () => { datNoi(); vien.forEach((v, i) => { nut[i].setAttribute('transform', `translate(${v.x.toFixed(1)} ${v.y.toFixed(1)})`); xoay[i].setAttribute('transform', `rotate(${v.g.toFixed(1)})`); }); };
   datCho();
+  $('.cac-vien', svg).addEventListener('focusin', e => {
+    if (!e.target.matches('[data-cuc]:focus-visible')) return;
+    dangNham = +e.target.dataset.i;
+    const v = vien[dangNham];
+    noi.innerHTML = `${cuc(v.k, 0, 0, v.r)}<circle r="${v.r + 7}" fill="none" stroke="#fff" stroke-width="8"/><circle r="${v.r + 7}" fill="none" stroke="#C22C1A" stroke-width="5" stroke-dasharray="9 6"/>`;
+    datNoi();
+  });
+  $('.cac-vien', svg).addEventListener('focusout', () => { dangNham = -1; noi.innerHTML = ''; });
 
   /* ---------- áo mẫu bên cạnh và sợi chỉ nối sang ---------- */
   const ao = $('#hop-ao'), khu = $('.hop-khu');

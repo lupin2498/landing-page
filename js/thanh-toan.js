@@ -6,8 +6,8 @@
    Tên, số điện thoại và địa chỉ chỉ nằm trong thẻ trình duyệt đang mở, đóng thẻ là mất. */
 (function () {
   'use strict';
-  const { $, $$, an, tien, tim, gio, hinhMon, phiGiao, hienBao } = window.CHUNG;
-  const { CUC, DANG } = window.VE;
+  const { $, $$, an, tien, tim, gio, hinhMon, phiGiao, hienBao, goiCuc } = window.CHUNG;
+  const { DANG } = window.VE;
   const { TIEM } = window;
   const cho = $('#dat');
 
@@ -100,9 +100,9 @@
     const don = {
       ma: maDon, luc: new Date().toISOString(), ten: v('ten'), dienThoai: soGon(v('dienThoai')), diaChi: [v('duong'), v('phuong'), v('tinh')].join(', '), ghiChu: v('ghiChu'),
       giao: GIAO[f.giao.value][0], tra: TRA[f.tra.value][0], tienHang: tong, phiGiao: phi, tong: tong + phi,
-      mon: gio.lay().map(d => { const sp = tim(d.ma); return { ...d, ten: sp.ten, tenMau: sp.mau[d.mau].ten, tenCuc: CUC[d.cuc].ten, chiecThu: viTriCuc(d), gia: sp.gia }; })
+      mon: gio.lay().map(d => { const sp = tim(d.ma); return { ...d, ten: sp.ten, tenMau: sp.mau[d.mau].ten, tenCuc: goiCuc(d.cuc), chiecThu: viTriCuc(d), gia: sp.gia }; })
     };
-    don.noiDung = [`Đơn ${don.ma}`, ...don.mon.map(m => `${m.sl} x ${m.ten}, ${m.tenMau}, size ${m.size}, cúc ${m.tenCuc} ở chiếc thứ ${m.chiecThu}: ${tien(m.gia * m.sl)}`),
+    don.noiDung = [`Đơn ${don.ma}`, ...don.mon.map(m => `${m.sl} x ${m.ten}, ${m.tenMau}, size ${m.size}, ${m.tenCuc} ở chiếc thứ ${m.chiecThu}: ${tien(m.gia * m.sl)}`),
       `Tiền hàng: ${tien(don.tienHang)}`, `${don.giao}: ${phi ? tien(phi) : 'miễn phí'}`, `Tổng: ${tien(don.tong)}`, `Trả tiền: ${don.tra}`,
       `Người nhận: ${don.ten}, ${don.dienThoai}`, `Địa chỉ: ${don.diaChi}`, don.ghiChu && `Nhắn thêm: ${don.ghiChu}`].filter(Boolean).join('\n');
     return don;
