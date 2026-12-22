@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiệm Cúc: quần áo nữ có một chiếc cúc đi lạc</title>
+<meta name="description" content="Quần áo nữ dáng dễ mặc, vải mềm, có túi. Mỗi món mang một chiếc cúc khác màu do chính bạn chọn.">
+<meta name="theme-color" content="#FFE38F">
+<meta property="og:title" content="Tiệm Cúc: món nào cũng có một chiếc cúc đi lạc">
+<meta property="og:description" content="Quần áo nữ dáng dễ mặc, vải mềm, có túi. Chiếc cúc khác màu thì bạn tự chọn.">
+<meta property="og:image" content="anh/chia-se.png">
+<meta property="og:locale" content="vi_VN">
+<link rel="stylesheet" href="css/tiem.css">
+</head>
+<body>
+<script src="js/tiem.js"></script>
+<script src="js/ve.js"></script>
+<script src="js/hang.js"></script>
+<script src="js/canh.js"></script>
+<script src="js/chung.js"></script>
+
+<main id="noi-dung">
+
+  <section class="tuong" aria-labelledby="tieu-de">
+    <svg class="tuong-vet" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <path d="M-20 520C120 470 260 560 420 530C560 505 640 600 560 690C470 780 180 760-20 790z" fill="#FFE9A8"/>
+      <path d="M900 90C1040 40 1230 110 1460 60V330C1320 380 1220 300 1080 330C930 360 780 140 900 90z" fill="#FFE9A8"/>
+      <path d="M640 610C760 570 900 640 1010 610C1090 590 1130 660 1060 700C920 760 600 720 640 610z" fill="#FBDA7C"/>
+      <path d="M1300 420C1330 470 1318 520 1352 566M1352 566L1338 610M1352 566L1384 588M212 640C232 668 226 700 250 722" fill="none" stroke="#EFC55C" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <div data-canh="bongLa"></div>
+    <div class="tuong-chan" aria-hidden="true"></div>
+    <div data-canh="phunSon"></div>
+    <div class="tuong-chu">
+      <h1 id="tieu-de">Món nào cũng có một chiếc cúc đi lạc.</h1>
+      <p>Tiệm may quần áo nữ dáng dễ mặc, vải mềm, có túi. Trên mỗi món có một chiếc cúc chẳng giống những chiếc còn lại, và bạn là người chọn nó.</p>
+      <div class="hang-nut">
+        <a class="nut" href="cua-hang.html"><span data-cuc-cua-ban></span>Xem quần áo</a>
+        <a class="nut nut-vien" href="#hop-cuc">Chọn cúc trước</a>
+      </div>
+    </div>
+    <div class="day" id="day-phoi"></div>
+    <div data-canh="chau"></div>
+    <div data-canh="meo"></div>
+  </section>
+
+  <section class="hop-khu" id="hop-cuc" aria-labelledby="tieu-de-hop">
+    <div class="khung hop-luoi">
+      <div class="hop-chu">
+        <h2 id="tieu-de-hop">Hộp bánh quy này không có bánh.</h2>
+        <p>Nhà ai cũng có một hộp như vậy, mở ra toàn kim với chỉ. Hộp của tiệm đựng mười hai loại cúc. Bạn nhặt chiếc nào, tiệm khâu chiếc đó lên món bạn mua, không tính thêm tiền.</p>
+        <div class="hop-the" role="status" aria-live="polite"></div>
+        <div class="hang-nut">
+          <button class="nut" type="button" id="lac-hop">Lắc hộp</button>
+          <a class="nut nut-vien" href="#hang-moi">Xem cúc này trên áo</a>
+        </div>
+      </div>
+      <div class="hop" id="hop"></div>
+      <div class="hop-ao" id="hop-ao" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="hang-moi" aria-labelledby="tieu-de-moi">
+    <div class="khung luoi-dau">
+      <h2 id="tieu-de-moi">Vừa lên dây phơi</h2>
+      <a class="lien" href="cua-hang.html">Xem cả tiệm</a>
+    </div>
+    <div class="luoi" id="luoi-moi"></div>
+  </section>
+
+  <section class="phoi-khu" aria-labelledby="tieu-de-phoi">
+    <div class="khung phoi-dau">
+      <h2 id="tieu-de-phoi">Áo này mặc với gì?</h2>
+      <p>Vuốt hàng trên để đổi áo, hàng dưới để đổi quần hoặc váy. Lười nghĩ thì để dây phơi tự chọn.</p>
+    </div>
+    <div class="phoi" id="phoi"></div>
+  </section>
+
+  <section class="mo-xe" aria-labelledby="tieu-de-mo">
+    <div class="khung">
+      <h2 id="tieu-de-mo">Dễ thương là phần nhìn thấy. Phần còn lại nằm ở đây.</h2>
+      <div class="mo-luoi" id="mo-xe"></div>
+    </div>
+  </section>
+
+  <section class="hua" aria-labelledby="tieu-de-hua">
+    <div class="khung hua-luoi">
+      <div class="hua-chu">
+        <h2 id="tieu-de-hua">Mua ở tiệm thì yên tâm mấy chuyện này</h2>
+        <ul>
+          <li><b>Mở hàng ra xem rồi mới trả tiền.</b> Không ưng thì gửi lại shipper ngay tại cửa.</li>
+          <li><b>Đổi size trong 7 ngày.</b> Tiệm trả phí gửi cả hai chiều cho lần đổi đầu tiên.</li>
+          <li><b>Đứt cúc, tiệm khâu lại.</b> Miễn phí suốt đời chiếc áo, kể cả chiếc cúc đi lạc.</li>
+        </ul>
+      </div>
+      <form class="do-nhanh" id="do-nhanh" novalidate>
+        <h3>Bạn mặc size nào?</h3>
+        <div class="do-hai">
+          <label for="nhanh-cao">Chiều cao (cm)<input id="nhanh-cao" name="cao" type="number" inputmode="numeric" min="130" max="195" value="158"></label>
+          <label for="nhanh-nang">Cân nặng (kg)<input id="nhanh-nang" name="nang" type="number" inputmode="numeric" min="30" max="120" value="49"></label>
+        </div>
+        <output class="do-kq" id="nhanh-kq" for="nhanh-cao nhanh-nang"></output>
+        <a class="lien" href="chon-size.html">Đo kỹ hơn bằng ba vòng</a>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<script>CHUNG.chanTrang();</script>
+<script src="js/hop.js"></script>
+<script src="js/phoi.js"></script>
+<script src="js/trang-chu.js"></script>
+</body>
+</html>

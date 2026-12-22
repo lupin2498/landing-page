@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chọn size | Tiệm Cúc</title>
+<meta name="description" content="Kéo thước dây theo chiều cao, cân nặng và ba vòng để biết áo, quần, váy và đầm nên lấy size nào.">
+<meta name="theme-color" content="#BFDFF7">
+<link rel="stylesheet" href="css/tiem.css">
+<link rel="stylesheet" href="css/trang.css">
+</head>
+<body style="--nen-dau: var(--troi)">
+<script src="js/tiem.js"></script>
+<script src="js/ve.js"></script>
+<script src="js/hang.js"></script>
+<script src="js/canh.js"></script>
+<script src="js/chung.js"></script>
+
+<main id="noi-dung">
+  <form class="co" id="co" novalidate aria-labelledby="tieu-de">
+    <div class="khung co-luoi">
+      <div class="co-trai">
+        <div class="co-chu">
+          <h1 id="tieu-de">Đo một lần, khỏi đoán size</h1>
+          <p>Kéo chiếc cúc trên thước. Chiều cao và cân nặng là đủ dùng, đo thêm ba vòng thì chắc hơn. Số đo chỉ nằm trên máy của bạn.</p>
+        </div>
+        <fieldset class="co-chinh"><legend class="an">Chiều cao và cân nặng</legend></fieldset>
+        <fieldset class="co-them"><legend>Nhà có thước dây?</legend></fieldset>
+      </div>
+      <div class="co-phai">
+        <figure class="co-hinh"><div id="co-hinh"></div><figcaption id="co-loi" aria-live="polite"></figcaption></figure>
+        <div class="co-ket"><b id="co-gon" aria-hidden="true"></b><button class="nut" type="submit" id="co-nho"></button></div>
+      </div>
+    </div>
+  </form>
+
+  <section class="co-bang" aria-labelledby="tieu-de-bang">
+    <div class="khung co-bang-luoi">
+      <div class="so-do">
+        <h2 id="tieu-de-bang">Bảng size</h2>
+        <div class="so-do-khung" tabindex="0" role="region" aria-label="Bảng size, cuộn ngang được"><table id="bang-size"></table></div>
+      </div>
+      <div class="co-meo">
+        <h3>Số đo nằm giữa hai size</h3>
+        <p>Lấy size lớn. Rộng thì bóp lại được, chật thì chịu.</p>
+        <h3>Không có thước dây</h3>
+        <p>Quấn dây sạc điện thoại quanh người, bấm móng tay đánh dấu, rồi trải dây ra đo bằng thước kẻ.</p>
+        <h3>Đo rồi mà vẫn lệch</h3>
+        <p>Đổi size trong 7 ngày, lần đầu tiệm trả phí gửi cả hai chiều. <a class="lien" href="ho-tro.html#doi-tra">Xem cách đổi</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>CHUNG.chanTrang();</script>
+<script src="js/chon-size.js"></script>
+</body>
+</html>

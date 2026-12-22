@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cửa hàng | Tiệm Cúc</title>
+<meta name="description" content="Áo, đầm, chân váy, quần, đồ khoác và đồ ngủ của Tiệm Cúc. Lọc theo chỗ mặc, size và giá.">
+<meta name="theme-color" content="#FFE38F">
+<link rel="stylesheet" href="css/tiem.css">
+<link rel="stylesheet" href="css/trang.css">
+</head>
+<body>
+<script src="js/tiem.js"></script>
+<script src="js/ve.js"></script>
+<script src="js/hang.js"></script>
+<script src="js/canh.js"></script>
+<script src="js/chung.js"></script>
+
+<main id="noi-dung">
+  <section class="cua-dau" aria-labelledby="tieu-de">
+    <div class="khung cua-ten">
+      <h1 id="tieu-de">Cả tiệm đang treo ở đây</h1>
+      <p id="loi-dan"></p>
+    </div>
+    <nav class="loai" id="loai" aria-label="Loại quần áo"></nav>
+  </section>
+
+  <form class="khung loc" id="loc" role="search">
+    <label class="loc-tim"><span class="an">Tìm trong tiệm</span><input type="search" name="tim" placeholder="Tìm món, màu, vải" autocomplete="off" enterkeyhint="search"></label>
+    <button class="nut nut-vien loc-mo" type="button" aria-expanded="false" aria-controls="loc-muc">Lọc</button>
+    <div class="loc-muc" id="loc-muc">
+      <label>Mặc đi đâu<select name="dip"></select></label>
+      <label>Size<select name="size"></select></label>
+      <label>Giá<select name="gia"></select></label>
+      <label>Xếp theo<select name="xep"></select></label>
+    </div>
+  </form>
+  <p class="khung loc-dem"><span id="dem" role="status" aria-live="polite"></span> <button class="nut-chu" type="button" id="bo-loc" hidden>Bỏ hết bộ lọc</button></p>
+
+  <h2 class="an">Danh sách sản phẩm</h2>
+  <div class="luoi" id="luoi-hang"></div>
+  <div class="trong-tron" id="trong" hidden></div>
+</main>
+
+<script>CHUNG.chanTrang();</script>
+<script src="js/cua-hang.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Không tìm thấy trang | Tiệm Cúc</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFE38F">
+<script>
+  // Máy chủ trả trang này cho mọi đường dẫn sai, kể cả /a/b/c, nên phải chỉ lại thư mục gốc của trang web
+  if (location.protocol !== 'file:' && !/\/404\.html$/.test(location.pathname)) {
+    var goc = document.createElement('base');
+    goc.href = /\.github\.io$/.test(location.hostname) ? '/' + location.pathname.split('/')[1] + '/' : '/';
+    document.head.appendChild(goc);
+  }
+</script>
+<link rel="stylesheet" href="css/tiem.css">
+<link rel="stylesheet" href="css/trang.css">
+</head>
+<body>
+<script src="js/tiem.js"></script>
+<script src="js/ve.js"></script>
+<script src="js/hang.js"></script>
+<script src="js/canh.js"></script>
+<script src="js/chung.js"></script>
+
+<main id="noi-dung" class="lac-duong">
+  <div class="lac-day" id="lac-day" aria-hidden="true"></div>
+  <div class="khung">
+    <h1>Trang này rơi mất cúc rồi.</h1>
+    <p>Đường dẫn bị sai, hoặc món này đã gỡ khỏi dây phơi.</p>
+    <div class="hang-nut"><a class="nut" href="index.html">Về trang chủ</a><a class="nut nut-vien" href="cua-hang.html">Xem quần áo</a></div>
+  </div>
+</main>
+
+<script>CHUNG.chanTrang();</script>
+<script>
+  // Chiếc áo thiếu một chiếc cúc, chiếc đó đang lăn dưới sàn
+  (function () {
+    var C = window.CHUNG, sp = C.tim('so-mi-la-sen-mo'), k = C.cucCua(sp), cho = C.$('#lac-day');
+    cho.innerHTML = C.DAY + '<span class="lac-ao">' + C.hinhMon(sp, 0, { cuc: k, nhan: false, ve: true }) + '</span><span class="lac-cuc">' + window.VE.cucSvg(k, { khau: false }) + '</span>';
+    var g = C.$('.lac-ao [data-lac]'), t = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    var d = window.VE.DANG[sp.dang], x = d.cuc[d.lac][0], y = d.cuc[d.lac][1];
+    t.setAttribute('d', 'M' + (x - 3) + ' ' + y + 'c-3 -7 -12 -4 -10 -14M' + (x + 3) + ' ' + y + 'c2 8 12 6 9 17');
+    t.setAttribute('fill', 'none'); t.setAttribute('stroke', '#E5412D'); t.setAttribute('stroke-width', '2.4'); t.setAttribute('stroke-linecap', 'round');
+    if (g.previousElementSibling && g.previousElementSibling.tagName === 'ellipse') g.previousElementSibling.remove();
+    g.replaceWith(t);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hỗ trợ | Tiệm Cúc</title>
+<meta name="description" content="Giao hàng, đổi size, khâu lại cúc rơi, giặt giữ quần áo và cách liên hệ với tiệm.">
+<meta name="theme-color" content="#E4DAF5">
+<link rel="stylesheet" href="css/tiem.css">
+<link rel="stylesheet" href="css/trang.css">
+</head>
+<body style="--nen-dau: var(--tim)">
+<script src="js/tiem.js"></script>
+<script src="js/ve.js"></script>
+<script src="js/hang.js"></script>
+<script src="js/canh.js"></script>
+<script src="js/chung.js"></script>
+
+<!-- Phí giao và mức miễn phí lấy từ js/tiem.js, số ghi sẵn ở đây chỉ là số dự phòng -->
+<main id="noi-dung">
+  <section class="hoi-dau" aria-labelledby="tieu-de">
+    <div class="khung hoi-dau-luoi">
+      <h1 id="tieu-de">Hỏi gì cũng được, trừ công thức bánh quy.</h1>
+      <div id="hoi-meo" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div class="khung hoi-luoi">
+    <nav class="hoi-muc" aria-label="Mục trong trang">
+      <a href="#giao-hang">Giao hàng</a><a href="#doi-tra">Đổi trả</a><a href="#dut-cuc">Đứt cúc</a><a href="#giat">Giặt giữ</a><a href="#lien-he">Liên hệ</a>
+    </nav>
+    <div class="hoi-noi-dung">
+      <section id="giao-hang" aria-labelledby="h-giao">
+        <h2 id="h-giao">Giao hàng</h2>
+        <h3>Bao lâu thì tới?</h3>
+        <p>Giao thường 2 đến 4 ngày, giao nhanh 1 đến 2 ngày, tính từ lúc tiệm gọi xác nhận đơn.</p>
+        <h3>Phí bao nhiêu?</h3>
+        <p>Giao thường <span data-tiem="thuong">25.000đ</span>, đơn từ <span data-tiem="mien">500.000đ</span> thì miễn phí. Giao nhanh <span data-tiem="nhanh">45.000đ</span>, đơn nào cũng tính.</p>
+        <h3>Có được mở ra xem trước không?</h3>
+        <p>Được. Mở ra xem, ưng thì trả tiền. Không ưng thì gửi lại shipper ngay tại cửa.</p>
+        <h3>Đặt rồi muốn sửa đơn?</h3>
+        <p>Gọi hoặc nhắn cho tiệm trước khi hàng đi, đọc mã đơn bắt đầu bằng chữ TC.</p>
+      </section>
+      <section id="doi-tra" aria-labelledby="h-doi">
+        <h2 id="h-doi">Đổi trả</h2>
+        <h3>Mặc không vừa</h3>
+        <p>Đổi size trong 7 ngày kể từ lúc nhận. Lần đầu tiệm trả phí gửi cả hai chiều. Món đổi cần chưa giặt và còn nhãn, chiếc cúc bạn chọn vẫn theo sang size mới.</p>
+        <h3>Lỗi do tiệm</h3>
+        <p>Hở đường may, sai màu, sai size, khâu nhầm cúc: chụp hình gửi tiệm, tiệm đổi món mới và trả hết phí gửi.</p>
+        <h3>Không biết size nào</h3>
+        <p>Có chiều cao, cân nặng là ra. <a class="lien" href="chon-size.html">Kéo thước ở trang Chọn size</a></p>
+      </section>
+      <section id="dut-cuc" aria-labelledby="h-dut">
+        <h2 id="h-dut">Đứt cúc</h2>
+        <h3>Cúc rơi mất rồi</h3>
+        <p>Mang món đồ tới tiệm hoặc gửi về, tiệm khâu lại miễn phí, kể cả chiếc cúc đi lạc và kể cả khi áo đã cũ.</p>
+        <h3>Muốn tự khâu</h3>
+        <p>Nhắn tiệm gửi cho một chiếc giống vậy, rồi xem <a class="lien" href="chuyen-cuc.html#tieu-de-khau">bốn bước tự khâu</a>.</p>
+        <h3>Mua xong lại thích chiếc cúc khác</h3>
+        <p>Ghé tiệm chọn chiếc khác trong hộp, khâu tại chỗ chừng năm phút.</p>
+      </section>
+      <section id="giat" aria-labelledby="h-giat">
+        <h2 id="h-giat">Giặt giữ</h2>
+        <h3>Giặt máy có rơi cúc không?</h3>
+        <p>Cài hết cúc, lộn trái, bỏ vào túi lưới rồi giặt thì yên tâm. Món nào cần giặt tay, nhãn khâu trong cổ có ghi.</p>
+        <h3>Cúc gỗ và cúc gáo dừa</h3>
+        <p>Đừng ngâm lâu. Giặt xong lau khô cúc rồi hãy phơi.</p>
+      </section>
+      <section id="lien-he" aria-labelledby="h-lien">
+        <h2 id="h-lien">Liên hệ</h2>
+        <div class="hoi-lien" id="hoi-lien"></div>
+        <h3>May riêng</h3>
+        <p>Mặc lớn hơn 2XL thì nhắn chiều cao, cân nặng và ba vòng. Tiệm may theo số đo, giá không đổi.</p>
+        <h3>Tìm không ra món ưng ý</h3>
+        <p>Gửi hình kiểu đồ bạn đang tìm, tiệm may được thì may.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>CHUNG.chanTrang();</script>
+<script src="js/ho-tro.js"></script>
+</body>
+</html>

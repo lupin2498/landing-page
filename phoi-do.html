@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phối đồ | Tiệm Cúc</title>
+<meta name="description" content="Vuốt hàng trên để đổi áo, hàng dưới để đổi quần hoặc váy, ưng thì lấy cả bộ.">
+<meta name="theme-color" content="#FFD0C9">
+<link rel="stylesheet" href="css/tiem.css">
+<link rel="stylesheet" href="css/trang.css">
+</head>
+<body style="--nen-dau: var(--hong)">
+<script src="js/tiem.js"></script>
+<script src="js/ve.js"></script>
+<script src="js/hang.js"></script>
+<script src="js/canh.js"></script>
+<script src="js/chung.js"></script>
+
+<main id="noi-dung">
+  <section class="phoi-khu phoi-trang" id="phoi-khu" aria-labelledby="tieu-de">
+    <div class="khung phoi-dau">
+      <h1 id="tieu-de">Áo này mặc với gì?</h1>
+      <p>Vuốt hàng trên để đổi áo, hàng dưới để đổi quần hoặc váy. Lười nghĩ thì để dây phơi tự chọn.</p>
+    </div>
+    <div class="phoi" id="phoi"></div>
+  </section>
+
+  <section class="phoi-cuc">
+    <div class="khung phoi-cuc-luoi">
+      <div><h2>Cả bộ chung một chiếc cúc</h2><p>Áo một chiếc, quần một chiếc, nhìn là biết đi cùng nhau. Bấm vào chiếc nào thì cả dây đổi theo chiếc đó.</p></div>
+      <div id="bang-cuc"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="tieu-de-bo">
+    <div class="khung luoi-dau"><h2 id="tieu-de-bo">Bí quá thì mặc theo</h2></div>
+    <ul class="bo" id="bo"></ul>
+  </section>
+</main>
+
+<script>CHUNG.chanTrang();</script>
+<script src="js/phoi.js"></script>
+<script src="js/phoi-do.js"></script>
+</body>
+</html>
