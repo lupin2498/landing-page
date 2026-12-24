@@ -418,6 +418,7 @@
      vai: { nen, hoa, mau2, mau3, phu, phuHoa, trong, nut }  */
   function noiDung(dang, vai, o = {}) {
     const D = DANG[dang], ma = maMoi(), defs = [], maVai = {};
+    if (D.anh) return noiDungAnh(D, vai, o, ma);
     const vienCua = c => sang(c) < .3 ? pha(c, '#FFFFFF', .3) : pha(c, MAN, sang(c) > .8 ? .42 : .5);
     const chiCua = c => sang(c) < .45 ? pha(c, '#FFFFFF', .55) : pha(c, MAN, .3);
 
@@ -435,7 +436,7 @@
       return { nen: v.nen, fill: maVai[khoa] };
     };
 
-    const manh = D.manh, than = [];
+    const manh = D.manh, than = [], sau = []; // sau: mặt trong cổ áo, lưng quần. Mặc lên người thì phần này nằm sau cổ
     manh.forEach((m, i) => {
       if (m.moc) { if (o.moc !== false) than.push(MOC_GO(vai.moc || '#C98B4B')); return; }
       const { nen, fill } = mauVai(m.lop, m.xoay), id = `${ma}m${i}`, vien = vienCua(nen), chi = chiCua(nen), toi = sang(nen) < .3 ? .34 : .13;
@@ -455,34 +456,60 @@
       if (m.net) s += `<path d="${m.net.join('')}" fill="none" stroke="${vien}" stroke-width="1.6"/>`;
       if (m.chi) s += `<path d="${m.chi.join('')}" fill="none" stroke="${chi}" stroke-width="1.5" stroke-dasharray="4.5 3.2"/>`;
       s += `<path d="${m.d}" fill="none" stroke="${vien}" stroke-width="2" stroke-linejoin="round"/>`;
-      than.push(s);
+      (o.tach && m.lop === 'trong' && !than.length ? sau : than).push(s);
     });
 
-    const lac = o.viTri != null && D.cuc[o.viTri] ? o.viTri : D.lac, nut = vai.nut || '#FFF9EE';
-    const cucs = D.cuc.map(([x, y], i) => {
-      const them = o.chamDuoc ? ` class="lo-cuc" data-vi-tri="${i}"` : '';
-      const rL = Math.max(D.r * 1.5, 12.5);
-      return `<g${them}>${o.chamDuoc ? `<circle cx="${x}" cy="${y}" r="20" fill="transparent"/>` : ''}${i === lac && o.cuc !== null
-        ? `<ellipse cx="${x + 2}" cy="${y + 3.5}" rx="${rL}" ry="${rL}" fill="${MAN}" fill-opacity=".3"/>` + cuc(o.cuc || 'ca-chua', x, y, rL, { khau: 1, xoay: o.xoayCuc || 0, them: ' data-lac' })
-        : cucThuong(nut, x, y, D.r)}</g>`;
-    }).join('');
-
+    const cucs = hangCuc(D, o, vai.nut || '#FFF9EE');
     const dau = D.kep ? (o.moc === false ? '' : MOC_KEP) : '';
     const kep = D.kep && o.moc !== false ? KEP(156) + KEP(244) : '';
-    return { defs: defs.join(''), than: dau + than.join('') + cucs + kep, cao: D.cao };
+    return { defs: defs.join(''), sau: sau.join(''), than: dau + than.join('') + cucs + kep, cao: D.cao };
+  }
+  /* Hàng cúc của một món: các chiếc thường (nut là màu, null thì không vẽ vì ảnh chụp đã có sẵn) và chiếc đi lạc */
+  function hangCuc(D, o, nut) {
+    const lac = o.viTri != null && D.cuc[o.viTri] ? o.viTri : D.lac, rL = Math.max(D.r * 1.5, 12.5);
+    return D.cuc.map(([x, y], i) => {
+      const la = i === lac && o.cuc !== null;
+      if (!la && !nut && !o.chamDuoc) return '';
+      return `<g${o.chamDuoc ? ` class="lo-cuc" data-vi-tri="${i}"` : ''}>${o.chamDuoc ? `<circle cx="${x}" cy="${y}" r="20" fill="transparent"/>` : ''}${la
+        ? `<ellipse cx="${x + 2}" cy="${y + 3.5}" rx="${rL}" ry="${rL}" fill="${MAN}" fill-opacity=".3"/>` + cuc(o.cuc || 'ca-chua', x, y, rL, { khau: 1, xoay: o.xoayCuc || 0, them: ' data-lac' })
+        : nut ? cucThuong(nut, x, y, D.r) : `<circle cx="${x}" cy="${y}" r="10" fill="#fff" fill-opacity=".75" stroke="${MAN}" stroke-width="2" stroke-dasharray="4 3"/>`}</g>`;
+    }).join('');
+  }
+
+  /* ---------- món chụp thật ----------
+     Ảnh đã cắt nền được đặt vào đúng khung 400 của các hình vẽ, nên treo móc, đổ bóng, khâu cúc hay mặc lên người đều đi chung một đường.
+     a: { src ảnh, w h cỡ ảnh, d đường viền, x y s r chỗ đặt, kep treo bằng kẹp, clip cắt theo viền, cuc chỗ khâu, lac } */
+  const VIEN = 7; // bề dày viền trắng quanh món đồ, như hình dán
+  const datAnh = a => `translate(${a.x} ${a.y}) scale(${a.s})${a.r ? ` rotate(${a.r} ${a.w / 2} ${a.h / 2})` : ''}`;
+  function themAnh(khoa, a) {
+    const day = a.y + a.h * a.s + VIEN, cao = Math.max(200, Math.round(day + 10));
+    // khung nhìn nới ra cho món rộng quá hay dài quá, nhưng luôn cân giữa để móc nằm giữa
+    const nua = Math.round(Math.max(200, 214 - a.x, a.x + a.w * a.s - 186, (cao + 14) * .3817));
+    DANG[khoa] = { cao, manh: [], cuc: a.cuc || [], r: 9, lac: a.lac || 0, kep: a.kep, anh: a, hop: [200 - nua, 0, nua * 2, cao + 14] };
+    return khoa;
+  }
+  function noiDungAnh(D, vai, o, ma) {
+    const a = D.anh, moc = o.moc !== false, id = ma + 'c';
+    const than = `<g data-anh transform="${datAnh(a)}"><path d="${a.d}" fill="#fff" fill-rule="evenodd" stroke="#fff" stroke-width="${(VIEN * 2 / a.s).toFixed(1)}" stroke-linejoin="round"/>`
+      + `<image href="${a.src}" width="${a.w}" height="${a.h}" preserveAspectRatio="none"${a.clip ? ` clip-path="url(#${id})"` : ''}/></g>`;
+    return {
+      defs: a.clip ? `<clipPath id="${id}"><path d="${a.d}" clip-rule="evenodd"/></clipPath>` : '', sau: '', cao: D.cao,
+      than: (moc ? (D.kep ? MOC_KEP : MOC_GO(vai.moc || '#C98B4B')) : '') + than + hangCuc(D, o, null) + (moc && D.kep ? KEP(156) + KEP(244) : '')
+    };
   }
 
   /* Hình một món đồ, trả về chuỗi <svg> */
   function mon(dang, vai, o = {}) {
     const n = noiDung(dang, vai, o);
-    const vb = o.khung || `0 0 400 ${n.cao + 14}`;
+    const vb = o.khung || (DANG[dang].hop || [0, 0, 400, n.cao + 14]).join(' ');
     return `<svg viewBox="${vb}" class="${o.lop || 'mon'}" ${o.nhan ? `role="img" aria-label="${o.nhan}"` : 'aria-hidden="true"'} focusable="false"><defs>${n.defs}</defs>${n.than}</svg>`;
   }
+  const vienDang = D => D.manh.filter(m => m.d && m.lop !== 'trong').map(m => m.d).join('');
   /* Bóng của món đồ đổ lên tường: chỉ một mảng màu phẳng */
   function bong(dang, mau) {
-    const D = DANG[dang];
-    const d = D.manh.filter(m => m.d && m.lop !== 'trong').map(m => m.d).join('');
-    return `<svg viewBox="0 0 400 ${D.cao + 14}" class="bong" aria-hidden="true" focusable="false"><g fill="${mau}" stroke="${mau}" stroke-width="2"><path d="${d}"/>${D.kep ? '<path d="M118 60H282V66H118z"/>' : ''}</g><path d="M200 90V58C200 45 214 44 214 31A14 14 0 1 0 186 30" fill="none" stroke="${mau}" stroke-width="4.5"/></svg>`;
+    const D = DANG[dang], a = D.anh;
+    const than = a ? `<g data-anh transform="${datAnh(a)}" stroke-width="${(VIEN * 2 / a.s).toFixed(1)}" stroke-linejoin="round"><path d="${a.d}" fill-rule="evenodd"/></g>` : `<path d="${vienDang(D)}"/>`;
+    return `<svg viewBox="${(D.hop || [0, 0, 400, D.cao + 14]).join(' ')}" class="bong" aria-hidden="true" focusable="false"><g fill="${mau}" stroke="${mau}" stroke-width="2">${than}${D.kep ? '<path d="M118 60H282V66H118z"/>' : ''}</g><path d="M200 90V58C200 45 214 44 214 31A14 14 0 1 0 186 30" fill="none" stroke="${mau}" stroke-width="4.5"/></svg>`;
   }
   /* Mẫu vải nhỏ, mép răng cưa như cắt bằng kéo zigzag */
   function mauVai(vai, canh = 44) {
@@ -490,9 +517,14 @@
     let d = `M0 0`;
     const c = (dx, dy, ux, uy) => { let s = ''; for (let i = 0; i < n; i++) s += `l${(dx * b / 2 + ux * b * .42).toFixed(2)} ${(dy * b / 2 + uy * b * .42).toFixed(2)}l${(dx * b / 2 - ux * b * .42).toFixed(2)} ${(dy * b / 2 - uy * b * .42).toFixed(2)}`; return s; };
     d += c(1, 0, 0, 1) + c(0, 1, -1, 0) + c(-1, 0, 0, -1) + c(0, -1, 1, 0) + 'z';
+    const a = vai.cat; // món chụp thật thì cắt một miếng vải ngay trong ảnh
+    if (a) return `<svg viewBox="0 0 ${canh} ${canh}" class="mau-vai" aria-hidden="true" focusable="false"><clipPath id="${id}"><path d="${d}"/></clipPath><rect width="${canh}" height="${canh}" fill="${vai.nen}" clip-path="url(#${id})"/><g clip-path="url(#${id})"><image href="${a.src}" width="${a.w}" height="${a.h}" preserveAspectRatio="none" transform="scale(${(canh / 2 / a.m[2]).toFixed(4)}) translate(${a.m[2] - a.m[0]} ${a.m[2] - a.m[1]})"/></g><path d="${d}" fill="none" stroke="${MAN}" stroke-opacity=".28" stroke-width="1"/></svg>`;
     const h = vai.hoa ? HOA_TIET[vai.hoa](vai) : null;
     return `<svg viewBox="0 0 ${canh} ${canh}" class="mau-vai" aria-hidden="true" focusable="false">${h ? `<defs><pattern id="${id}" width="${h[0]}" height="${h[1]}" patternUnits="userSpaceOnUse" patternTransform="scale(${(vai.ti || 1) * .62})">${h[2]}</pattern></defs>` : ''}<path d="${d}" fill="${vai.nen}"/>${h ? `<path d="${d}" fill="url(#${id})"/>` : ''}<path d="${d}" fill="none" stroke="${MAN}" stroke-opacity=".28" stroke-width="1"/></svg>`;
   }
 
-  window.VE = { cuc, cucSvg, cucThuong, mon, bong, mauVai, noiDung, CUC, DANG, pha, hoaCuc };
+  /* Dáng rỗng: món chỉ có ảnh để nguyên, không treo và không ướm được */
+  DANG.trong = { cao: 420, manh: [], cuc: [], r: 9, lac: 0 };
+
+  window.VE = { cuc, cucSvg, cucThuong, mon, bong, mauVai, noiDung, themAnh, vienDang, datAnh, CUC, DANG, pha, sang, hoaCuc, VIEN };
 })();

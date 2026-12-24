@@ -4,10 +4,9 @@
    - không có, nhưng có zalo hoặc messenger: khách chép đơn rồi dán vào khung chat
    - không có gì: trang chạy thử, nói rõ là đơn chưa gửi đi đâu
    Tên, số điện thoại và địa chỉ chỉ nằm trong thẻ trình duyệt đang mở, đóng thẻ là mất. */
-(function () {
+window.KHO.san(function () {
   'use strict';
-  const { $, $$, an, tien, tim, gio, hinhMon, phiGiao, hienBao, goiCuc } = window.CHUNG;
-  const { DANG } = window.VE;
+  const { $, $$, an, tien, tim, gio, hinhMon, phiGiao, hienBao, tenKhau } = window.CHUNG;
   const { TIEM } = window;
   const cho = $('#dat');
 
@@ -20,7 +19,6 @@
     lay(k) { try { return JSON.parse(sessionStorage.getItem('tc_' + k)); } catch { return null; } },
     ghi(k, v) { try { if (v) sessionStorage.setItem('tc_' + k, JSON.stringify(v)); else sessionStorage.removeItem('tc_' + k); } catch { /* không lưu được thì thôi */ } }
   };
-  const viTriCuc = d => { const D = DANG[tim(d.ma).dang]; return (D.cuc[d.viTri] ? d.viTri : D.lac) + 1; };
 
   /* ---------- biểu mẫu ---------- */
   function veForm() {
@@ -92,7 +90,7 @@
   function taoMa() {
     const n = new Date(), chu = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', so = new Uint8Array(4), hai = x => String(x).padStart(2, '0');
     try { crypto.getRandomValues(so); } catch { so.forEach((_, i) => { so[i] = Math.random() * 256; }); }
-    return `TC${hai(n.getDate())}${hai(n.getMonth() + 1)}-${[...so].map(x => chu[x % chu.length]).join('')}`;
+    return `DS${hai(n.getDate())}${hai(n.getMonth() + 1)}-${[...so].map(x => chu[x % chu.length]).join('')}`;
   }
   function lapDon(f) {
     const { tong, phi } = tinh(f), v = k => f[k].value.trim();
@@ -100,9 +98,9 @@
     const don = {
       ma: maDon, luc: new Date().toISOString(), ten: v('ten'), dienThoai: soGon(v('dienThoai')), diaChi: [v('duong'), v('phuong'), v('tinh')].join(', '), ghiChu: v('ghiChu'),
       giao: GIAO[f.giao.value][0], tra: TRA[f.tra.value][0], tienHang: tong, phiGiao: phi, tong: tong + phi,
-      mon: gio.lay().map(d => { const sp = tim(d.ma); return { ...d, ten: sp.ten, tenMau: sp.mau[d.mau].ten, tenCuc: goiCuc(d.cuc), chiecThu: viTriCuc(d), gia: sp.gia }; })
+      mon: gio.lay().map(d => { const sp = tim(d.ma); return { ...d, ten: sp.ten, tenMau: sp.mau[d.mau].ten, tenCuc: tenKhau(d), gia: sp.gia }; })
     };
-    don.noiDung = [`Đơn ${don.ma}`, ...don.mon.map(m => `${m.sl} x ${m.ten}, ${m.tenMau}, size ${m.size}, ${m.tenCuc} ở chiếc thứ ${m.chiecThu}: ${tien(m.gia * m.sl)}`),
+    don.noiDung = [`Đơn ${don.ma}`, ...don.mon.map(m => `${m.sl} x ${m.ten}, ${m.tenMau}, size ${m.size}${m.tenCuc && ', ' + m.tenCuc}: ${tien(m.gia * m.sl)}`),
       `Tiền hàng: ${tien(don.tienHang)}`, `${don.giao}: ${phi ? tien(phi) : 'miễn phí'}`, `Tổng: ${tien(don.tong)}`, `Trả tiền: ${don.tra}`,
       `Người nhận: ${don.ten}, ${don.dienThoai}`, `Địa chỉ: ${don.diaChi}`, don.ghiChu && `Nhắn thêm: ${don.ghiChu}`].filter(Boolean).join('\n');
     return don;
@@ -163,4 +161,4 @@
     cho.className = 'trong-tron';
     cho.innerHTML = `${window.CHUNG.dayTrong}<h1>Chưa có gì để đặt</h1><p>Giỏ đang trống. Chọn một món rồi quay lại đây nhé.</p><a class="nut" href="cua-hang.html">Xem quần áo</a>`;
   }
-})();
+});

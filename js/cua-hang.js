@@ -1,8 +1,8 @@
 /* cua-hang.js: chọn loại, lọc, tìm và xếp hàng. Mọi lựa chọn nằm trên thanh địa chỉ
    nên chép link gửi cho người khác thì họ thấy đúng những gì mình đang thấy. */
-(function () {
+window.KHO.san(function () {
   'use strict';
-  const { $, $$, khongDau, thamSo, tim, doO, DAY, hinhMon, hetSize } = window.CHUNG;
+  const { $, $$, khongDau, thamSo, tim, doO, DAY, hinhMon, hetSize, coDang } = window.CHUNG;
   const { cucSvg } = window.VE;
   const { HANG, LOAI, DIP, SIZE } = window;
 
@@ -16,6 +16,13 @@
     ngu: ['Đồ ngủ', 'Mặc ra đầu ngõ mua bánh mì vẫn được.']
   };
   const MAU_LOAI = { ao: ['ao-henley-keo-keo', 0], dam: ['dam-yem-ca-rot', 0], vay: ['chan-vay-xep-ly-quat-giay', 0], quan: ['quan-ong-rong-thuy-thu', 1], khoac: ['cardigan-khoai-mon', 0], ngu: ['pyjama-trung-op-la', 1] };
+  // hình đại diện của mỗi loại: đồ tự treo thì lấy món mới nhất, không có thì lấy hàng vẽ
+  const loaiCo = Object.keys(LOAI).filter(k => HANG.some(h => h.loai === k));
+  const hinhLoai = k => {
+    const t = HANG.find(h => h.tuTreo && h.loai === k && coDang(h, 0)), v = MAU_LOAI[k];
+    const [sp, m] = t ? [t, 0] : tim(v[0]) ? [tim(v[0]), v[1]] : [HANG.find(h => h.loai === k), 0];
+    return hinhMon(sp, m, { nhan: false, ve: true });
+  };
   const GIA = { '0-350': 'Dưới 350.000đ', '350-450': '350.000đ đến 450.000đ', '450-': 'Trên 450.000đ' };
   const XEP = { '': 'Mới treo lên trước', 'gia-tang': 'Giá thấp trước', 'gia-giam': 'Giá cao trước' };
 
@@ -32,10 +39,7 @@
   ['dip', 'size', 'gia', 'xep', 'tim'].forEach(k => { f[k].value = loc[k]; });
 
   /* ---------- loại quần áo treo trên dây ---------- */
-  loai.innerHTML = `<div class="loai-day">${['', ...Object.keys(LOAI)].map(k => {
-    const m = MAU_LOAI[k];
-    return `<a href="cua-hang.html${k ? '?loai=' + k : ''}" data-loai="${k}">${DAY}<span class="loai-hinh">${m ? hinhMon(tim(m[0]), m[1], { nhan: false, ve: true }) : `<i></i><span data-cuc-cua-ban>${cucSvg(window.CHUNG.cucCuaBan() || 'ca-chua')}</span>`}</span><span class="loai-ten">${k ? LOAI[k] : 'Cả tiệm'}</span></a>`;
-  }).join('')}</div>`;
+  loai.innerHTML = `<div class="loai-day">${['', ...loaiCo].map(k => `<a href="cua-hang.html${k ? '?loai=' + k : ''}" data-loai="${k}">${DAY}<span class="loai-hinh">${k ? hinhLoai(k) : `<i></i><span data-cuc-cua-ban>${cucSvg(window.CHUNG.cucCuaBan() || 'ca-chua')}</span>`}</span><span class="loai-ten">${k ? LOAI[k] : 'Cả tiệm'}</span></a>`).join('')}</div>`;
 
   /* ---------- tìm kiếm ----------
      Gõ không dấu cũng ra. Gõ có dấu thì so đúng dấu, để "đỏ" không ra "đồ". */
@@ -65,7 +69,7 @@
   function ve() {
     const tu = chuan(loc.tim).trim().split(' ').filter(Boolean);
     const ds = HANG.map(sp => xet(sp, tu)).filter(Boolean);
-    const theo = { 'gia-tang': (a, b) => a.sp.gia - b.sp.gia, 'gia-giam': (a, b) => b.sp.gia - a.sp.gia, '': (a, b) => b.diem - a.diem || !!b.sp.moi - !!a.sp.moi };
+    const theo = { 'gia-tang': (a, b) => a.sp.gia - b.sp.gia, 'gia-giam': (a, b) => b.sp.gia - a.sp.gia, '': (a, b) => b.diem - a.diem || !!b.sp.tuTreo - !!a.sp.tuTreo || !!b.sp.moi - !!a.sp.moi };
     ds.sort(theo[loc.xep]);
 
     const [ten, loi] = LOI[loc.loai];
@@ -124,4 +128,4 @@
 
   ve();
   $('[aria-current]', loai)?.scrollIntoView({ inline: 'center', block: 'nearest' });
-})();
+});

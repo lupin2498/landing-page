@@ -6,7 +6,7 @@
   const MAN = '#3D0F24', CHI = '#E5412D';
 
   /* ---------- cận cảnh hàng cúc ---------- */
-  const ao = tim('so-mi-la-sen-mo');
+  const ao = window.HANG_MAU.find(h => h.ma === 'so-mi-la-sen-mo');
   const veCan = () => { $('#ke-hinh').innerHTML = mon(ao.dang, ao.mau[2].vai, { cuc: cucCua(ao), khung: '62 116 230 230' }); };
 
   /* ---------- bìa cúc ---------- */

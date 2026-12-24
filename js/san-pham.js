@@ -1,8 +1,8 @@
 /* san-pham.js: trang của một món. Mở bằng san-pham.html?sp=ma-san-pham&mau=0
    Khách chạm vào chiếc cúc nào trên hình thì chiếc đi lạc dời tới chỗ đó. */
-(function () {
+window.KHO.san(function () {
   'use strict';
-  const { $, $$, an, tien, khongDau, thamSo, tim, doO, hinhMon, mauBong, cucCua, chonCuc, bangCuc, oSoLuong, sizeCuaBan, nhoSize, hetSize, coAnh, goiYSize, themVaoGio, linkSp, itDong } = window.CHUNG;
+  const { $, $$, an, tien, khongDau, thamSo, tim, doO, hinhMon, mauBong, cucCua, chonCuc, bangCuc, oSoLuong, sizeCuaBan, nhoSize, hetSize, coAnh, goiYSize, themVaoGio, linkSp, itDong, dangCua, coDang } = window.CHUNG;
   const { bong, mauVai, DANG } = window.VE;
   const { HANG, LOAI, SIZE, TIEM } = window;
 
@@ -15,12 +15,13 @@
     return;
   }
 
-  const D = DANG[sp.dang], motHang = new Set(D.cuc.map(c => c[0])).size === 1; // cúc thẳng một hàng dọc thì gọi "từ trên xuống"
-  const tt = { mau: sp.mau[+thamSo('mau')] ? +thamSo('mau') : 0, size: null, cuc: cucCua(sp), viTri: D.lac, sl: 1, xem: 0 };
+  const tt = { mau: sp.mau[+thamSo('mau')] ? +thamSo('mau') : 0, size: null, cuc: cucCua(sp), viTri: 0, sl: 1, xem: 0 };
+  const D = () => DANG[dangCua(sp, tt.mau)]; // đồ chụp thật thì mỗi màu một dáng
+  tt.viTri = D().lac;
   const quen = sizeCuaBan(sp.loai);
   if (quen && !hetSize(sp, tt.mau).includes(quen)) tt.size = quen;
   document.title = `${sp.ten} | ${TIEM.ten}`;
-  $('meta[name="description"]').content = `${sp.moTa} ${sp.vai}. ${tien(sp.gia)}.`;
+  $('meta[name="description"]').content = [sp.moTa || sp.ten + '.', sp.vai && sp.vai + '.', tien(sp.gia) + '.'].filter(Boolean).join(' ');
 
   /* ---------- khung trang ---------- */
   cho.innerHTML = `
@@ -34,7 +35,7 @@
       <p class="duong"><a href="cua-hang.html">Cửa hàng</a> / <a href="cua-hang.html?loai=${sp.loai}">${LOAI[sp.loai]}</a></p>
       <h1>${an(sp.ten)}</h1>
       <p class="sp-gia">${tien(sp.gia)}</p>
-      <p class="sp-ta">${an(sp.moTa)}</p>
+      ${sp.moTa ? `<p class="sp-ta">${an(sp.moTa)}</p>` : ''}
 
       <fieldset class="chon chon-mau"><legend>Màu <span data-ten-mau></span></legend>
         <div>${sp.mau.map((m, i) => `<label title="${an(m.ten)}"><input type="radio" name="mau" value="${i}"${i === tt.mau ? ' checked' : ''}><span class="an">${an(m.ten)}</span>${mauVai(m.vai, 44)}</label>`).join('')}</div></fieldset>
@@ -49,48 +50,62 @@
           <p role="status" aria-live="polite">Nhập chiều cao và cân nặng, tiệm chọn size giùm.</p>
         </div></fieldset>
 
-      <div id="bang-cuc"></div>
-      <label class="sp-vi-tri" for="vi-tri">Khâu ở chiếc<select id="vi-tri">${D.cuc.map((_, i) => `<option value="${i}"${i === tt.viTri ? ' selected' : ''}>${motHang ? `Thứ ${i + 1} từ trên xuống` : `Số ${i + 1}`}</option>`).join('')}</select></label>
+      ${tt.cuc ? '<div id="bang-cuc"></div><label class="sp-vi-tri" for="vi-tri">Khâu ở chiếc<select id="vi-tri"></select></label>' : ''}
 
       <div class="sp-chot">${oSoLuong(1, 'Số lượng')}<button class="nut" type="submit"><span>Bỏ vào giỏ, <span data-tong>${tien(sp.gia)}</span></span></button></div>
+      <a class="nut nut-vien sp-uom" data-uom>Ướm thử lên người</a>
       <p class="sp-hen">Giao trong 2 đến 4 ngày, đơn từ ${tien(TIEM.mienPhiGiaoTu)} thì miễn phí. Mở ra xem rồi mới trả tiền.</p>
     </form>`;
 
   const f = $('.sp-mua', cho), san = $('.sp-san', cho), hinh = $('.sp-hinh', cho);
 
-  /* ---------- hình ---------- */
+  /* ---------- hình ----------
+     Các khung để xem: hình treo móc (null) và các ảnh chụp. Món đã cắt nền thì hình treo đứng đầu, món vẽ có kèm ảnh thì ảnh đứng đầu. */
+  const khung = () => { const m = sp.mau[tt.mau], anh = m.anh || [], treo = coDang(sp, tt.mau) ? [null] : []; return m.dang ? [...treo, ...anh] : [...anh, ...treo]; };
+  const hop = () => D().hop || [0, 0, 400, D().cao + 14];
   function veHinh(lac) {
-    const m = sp.mau[tt.mau], anh = coAnh(m) ? m.anh : [];
+    const m = sp.mau[tt.mau], ds = khung(), anh = ds[tt.xem], h = hop();
     san.style.setProperty('--nen', m.nen);
-    san.style.setProperty('--cao', D.cao + 14);
-    const xemAnh = tt.xem < anh.length;
-    san.classList.toggle('xem-anh', xemAnh);
-    hinh.innerHTML = xemAnh
-      ? `<img src="${an(anh[tt.xem])}" alt="${an(`${sp.ten}, màu ${m.ten}, ảnh ${tt.xem + 1}`)}">`
-      : `<div class="sp-treo">${bong(sp.dang, mauBong(m.nen))}${hinhMon(sp, tt.mau, { cuc: tt.cuc, viTri: tt.viTri, chamDuoc: true, ve: true })}</div>`;
-    $('.sp-nhac', san).textContent = xemAnh ? '' : 'Chạm vào chiếc cúc nào, chiếc đi lạc dời tới chỗ đó.';
+    san.style.setProperty('--cao', (h[3] * 400 / h[2]).toFixed(1));
+    san.classList.toggle('xem-anh', !!anh && !sp.tuTreo);
+    hinh.innerHTML = !anh
+      ? `<div class="sp-treo">${bong(dangCua(sp, tt.mau), mauBong(m.nen))}${hinhMon(sp, tt.mau, { cuc: tt.cuc, viTri: tt.viTri, chamDuoc: true, ve: true })}</div>`
+      : `${sp.tuTreo ? '<div class="sp-ghim">' : ''}<img src="${an(anh)}" alt="${an(`${sp.ten}, màu ${m.ten}, ảnh ${tt.xem + 1}`)}">${sp.tuTreo ? '</div>' : ''}`;
+    $('.sp-nhac', san).textContent = anh || !tt.cuc ? '' : D().cuc.length > 1 ? 'Chạm vào chiếc cúc nào, chiếc đi lạc dời tới chỗ đó.' : 'Chiếc cúc khâu thêm bằng tay. Bạn chọn loại nào, tiệm khâu loại đó.';
     const nho = $('.sp-anh-nho', san);
-    nho.hidden = !anh.length;
-    if (anh.length) nho.innerHTML = [...anh, null].map((a, i) => `<button type="button" data-xem="${i}" aria-pressed="${i === tt.xem}" aria-label="${a ? `Ảnh ${i + 1}` : 'Thử cúc trên hình vẽ'}">${a ? `<img src="${an(a)}" alt="">` : hinhMon(sp, tt.mau, { cuc: tt.cuc, viTri: tt.viTri, nhan: false, ve: true })}</button>`).join('');
+    nho.hidden = ds.length < 2;
+    if (ds.length > 1) nho.innerHTML = ds.map((a, i) => `<button type="button" data-xem="${i}" aria-pressed="${i === tt.xem}" aria-label="${a ? `Ảnh ${i + 1}` : m.dang ? 'Hình treo trên móc' : 'Thử cúc trên hình vẽ'}">${a ? `<img src="${an(a)}" alt="">` : hinhMon(sp, tt.mau, { cuc: tt.cuc, viTri: tt.viTri, nhan: false, ve: true })}</button>`).join('');
+    const uom = $('[data-uom]', cho);
+    uom.hidden = !coDang(sp, tt.mau); uom.href = `uom-thu.html?mac=${encodeURIComponent(sp.ma)}.${tt.mau}`;
     if (lac && !itDong.matches) $(lac === 'khau' ? '[data-lac]' : '.sp-treo', hinh)?.classList.add(lac === 'khau' ? 'dang-khau' : 'dua');
     if (lac === 'khau' && !itDong.matches) $(`[data-vi-tri="${tt.viTri}"]`, hinh)?.classList.add('vua-khau');
   }
-  const veThuCuc = () => { if (coAnh(sp.mau[tt.mau])) tt.xem = sp.mau[tt.mau].anh.length; veHinh('khau'); }; // đang xem ảnh chụp thì chuyển sang hình vẽ để thấy cúc
+  const veThuCuc = () => { const i = khung().indexOf(null); if (i >= 0) tt.xem = i; veHinh('khau'); }; // đang xem ảnh chụp thì chuyển sang hình treo để thấy cúc
   hinh.addEventListener('click', e => {
     const svg = e.target.closest('.sp-treo .mon');
-    if (!svg) return;
-    // tính ra toạ độ trên hình vẽ rồi lấy chiếc cúc gần ngón tay nhất, chạm lệch một chút vẫn trúng
-    const r = svg.getBoundingClientRect(), t = 400 / r.width, x = (e.clientX - r.left) * t, y = (e.clientY - r.top) * t;
-    const gan = D.cuc.map(([a, b], i) => [Math.hypot(a - x, b - y), i]).sort((a, b) => a[0] - b[0])[0];
-    if (gan[0] < 46) datViTri(gan[1]);
+    if (!svg || !tt.cuc) return;
+    // tính ra toạ độ trên hình rồi lấy chiếc cúc gần ngón tay nhất, chạm lệch một chút vẫn trúng
+    const r = svg.getBoundingClientRect(), h = hop(), t = h[2] / r.width, x = h[0] + (e.clientX - r.left) * t, y = h[1] + (e.clientY - r.top) * t;
+    const gan = D().cuc.map(([a, b], i) => [Math.hypot(a - x, b - y), i]).sort((a, b) => a[0] - b[0])[0];
+    if (gan && gan[0] < 46) datViTri(gan[1]);
   });
   $('.sp-anh-nho', san).addEventListener('click', e => { const b = e.target.closest('[data-xem]'); if (b) { tt.xem = +b.dataset.xem; veHinh(); $(`[data-xem="${tt.xem}"]`, san).focus(); } });
   function datViTri(i) { tt.viTri = i; $('#vi-tri').value = i; veThuCuc(); }
-  $('#vi-tri').addEventListener('change', e => datViTri(+e.target.value));
+  function veViTri() { // danh sách chỗ khâu. Cúc thẳng một hàng dọc thì gọi "từ trên xuống"
+    const c = D().cuc, o = $('#vi-tri');
+    if (!o) return;
+    const motHang = new Set(c.map(p => p[0])).size === 1;
+    if (!c[tt.viTri]) tt.viTri = D().lac;
+    o.innerHTML = c.map((_, i) => `<option value="${i}"${i === tt.viTri ? ' selected' : ''}>${motHang ? `Thứ ${i + 1} từ trên xuống` : `Số ${i + 1}`}</option>`).join('');
+    o.closest('label').hidden = c.length < 2;
+  }
+  $('#vi-tri')?.addEventListener('change', e => datViTri(+e.target.value));
 
   /* ---------- cúc ---------- */
-  const bang = bangCuc($('#bang-cuc'), { ten: 'cuc', tieuDe: 'Chiếc cúc đi lạc', chon: tt.cuc, khiDoi(k) { tt.cuc = k; chonCuc(k); veThuCuc(); } });
-  document.addEventListener('tiem:cuc', e => { if (e.detail !== tt.cuc) { tt.cuc = e.detail; bang.dat(e.detail); veHinh(); } });
+  if (tt.cuc) {
+    const bang = bangCuc($('#bang-cuc'), { ten: 'cuc', tieuDe: 'Chiếc cúc đi lạc', chon: tt.cuc, khiDoi(k) { tt.cuc = k; chonCuc(k); veThuCuc(); } });
+    document.addEventListener('tiem:cuc', e => { if (e.detail !== tt.cuc) { tt.cuc = e.detail; bang.dat(e.detail); veHinh(); } });
+  }
 
   /* ---------- màu, size, số lượng ---------- */
   function veSize() {
@@ -105,7 +120,7 @@
   const baoSize = c => { $('[data-loi-size]', f).hidden = !c; $('.chon-size', f).classList.toggle('sai', c); };
   f.addEventListener('change', e => {
     if (e.target.name === 'mau') {
-      tt.mau = +e.target.value; tt.xem = 0; veSize(); veHinh('dua');
+      tt.mau = +e.target.value; tt.xem = 0; if (sp.tuTreo) tt.viTri = D().lac; veSize(); veViTri(); veHinh('dua');
       try { history.replaceState(null, '', linkSp(sp.ma, tt.mau)); } catch { /* mở từ file trên máy thì thôi */ }
     }
     if (e.target.name === 'size') { tt.size = e.target.value; veSize(); }
@@ -152,16 +167,20 @@
   if (g.includes('khong say')) kh.push('<path d="M5 5H39V39H5Z"/><circle cx="22" cy="22" r="12"/><path d="M3 3L41 41M41 3L3 41"/>');
   const tenDai = { ao: 'Dài áo', dam: 'Dài đầm', vay: 'Dài váy', quan: 'Dài quần', khoac: 'Dài áo', ngu: 'Dài áo' }[sp.loai];
   const VONG = [['nguc', 'Ngực'], ['eo', 'Eo'], ['mong', 'Mông']].slice(sp.loai === 'quan' || sp.loai === 'vay' ? 1 : 0);
-  $('#sp-ky').innerHTML = `<div class="khung sp-ky-luoi">
-      <div class="nhan-ao">
+  const nhan = [
+    ['Vải', an(sp.vai)],
+    ['Giặt', sp.giat && an(sp.giat) + (kh.length ? `<span class="ky-hieu" aria-hidden="true">${kh.map(k => `<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${k}</svg>`).join('')}</span>` : '')],
+    ['Có gì hay', sp.chiTiet.length && `<ul>${sp.chiTiet.map(c => `<li>${an(c)}</li>`).join('')}</ul>`]
+  ].filter(x => x[1]), coDai = Object.keys(sp.dai).length > 0;
+  $('#sp-ky').innerHTML = `<div class="khung sp-ky-luoi${nhan.length ? '' : ' mot'}">
+      ${nhan.length ? `<div class="nhan-ao">
         <h2 id="tieu-de-ky">Nhãn khâu trong ${sp.loai === 'vay' || sp.loai === 'quan' ? 'cạp' : sp.dang === 'yem' ? 'yếm' : 'cổ'}</h2>
-        <dl><dt>Vải</dt><dd>${an(sp.vai)}</dd><dt>Giặt</dt><dd>${an(sp.giat)}${kh.length ? `<span class="ky-hieu" aria-hidden="true">${kh.map(k => `<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${k}</svg>`).join('')}</span>` : ''}</dd>
-        <dt>Có gì hay</dt><dd><ul>${sp.chiTiet.map(c => `<li>${an(c)}</li>`).join('')}</ul></dd></dl>
-      </div>
-      <div class="so-do"><h2>Số đo từng size</h2>
-        <table><thead><tr><th scope="col">Size</th>${VONG.map(v => `<th scope="col">${v[1]}</th>`).join('')}<th scope="col">${tenDai}</th></tr></thead>
-        <tbody>${SIZE.map(z => `<tr data-hang-size="${z.s}"><th scope="row">${z.s}</th>${VONG.map(v => `<td>${z[v[0]].join(' - ')}</td>`).join('')}<td>${sp.dai[z.s]}</td></tr>`).join('')}</tbody></table>
-        <p>Đơn vị cm. ${VONG.map(v => v[1]).join(', ').replace(/, ([^,]+)$/, ' và $1').toLowerCase().replace(/^./, c => c.toUpperCase())} là số đo trên người bạn. ${tenDai} đo trên món đồ, lệch 1 cm là bình thường. <a href="chon-size.html">Cách đo</a></p></div>
+        <dl>${nhan.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>
+      </div>` : ''}
+      <div class="so-do"><h2${nhan.length ? '' : ' id="tieu-de-ky"'}>Số đo từng size</h2>
+        <table><thead><tr><th scope="col">Size</th>${VONG.map(v => `<th scope="col">${v[1]}</th>`).join('')}${coDai ? `<th scope="col">${tenDai}</th>` : ''}</tr></thead>
+        <tbody>${SIZE.map(z => `<tr data-hang-size="${z.s}"><th scope="row">${z.s}</th>${VONG.map(v => `<td>${z[v[0]].join(' - ')}</td>`).join('')}${coDai ? `<td>${sp.dai[z.s] || ''}</td>` : ''}</tr>`).join('')}</tbody></table>
+        <p>Đơn vị cm. ${VONG.map(v => v[1]).join(', ').replace(/, ([^,]+)$/, ' và $1').toLowerCase().replace(/^./, c => c.toUpperCase())} là số đo trên người bạn. ${coDai ? `${tenDai} đo trên món đồ, lệch 1 cm là bình thường. ` : ''}<a href="chon-size.html">Cách đo</a></p></div>
     </div>`;
 
   /* ---------- mặc cùng ---------- */
@@ -175,5 +194,5 @@
   $('#sp-cung').innerHTML = `<div class="khung luoi-dau"><h2 id="tieu-de-cung">${HOP.length ? 'Mặc cùng món này' : 'Còn gì trên dây nữa?'}</h2>${phoiDuoc ? `<a class="lien" href="phoi-do.html?mon=${sp.ma}">Tự phối bộ của mình</a>` : '<a class="lien" href="cua-hang.html">Xem cả tiệm</a>'}</div><div class="luoi"></div>`;
   doO($('#sp-cung .luoi'), chon4, { anNhan: true });
 
-  veHinh(); veSize();
-})();
+  veViTri(); veHinh(); veSize();
+});

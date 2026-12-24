@@ -1,6 +1,10 @@
 /* Nhận đơn từ trang web vào Google Sheet và báo qua thư.
    Cách gắn: xem README.md, mục "Nhận đơn". */
 
+// Địa chỉ trang web, ví dụ 'https://ten-cua-ban.github.io/landing-page'.
+// Điền vào thì đồ treo bằng ảnh chụp cũng được dò giá, không phải chép giá sang đây.
+var TRANG_WEB = '';
+
 // Phải giống giá trong js/hang.js và phí giao trong js/tiem.js. Dùng để dò lại tiền,
 // vì số tiền gửi lên là do trình duyệt của khách tính.
 var GIA = {
@@ -29,7 +33,7 @@ function doPost(e) {
   try {
     khoa.waitLock(20000); // hai khách gửi cùng lúc thì xếp hàng
     var d = JSON.parse(e.postData.contents);
-    if (!/^TC\d{4}-[A-Z0-9]{4}$/.test(d.ma) || !d.mon || !d.mon.length || d.mon.length > 50) throw new Error('đơn không đúng mẫu');
+    if (!/^DS\d{4}-[A-Z0-9]{4}$/.test(d.ma) || !d.mon || !d.mon.length || d.mon.length > 50) throw new Error('đơn không đúng mẫu');
 
     var tep = SpreadsheetApp.getActiveSpreadsheet();
     var to = tep.getSheetByName('Đơn') || tep.insertSheet('Đơn');
@@ -39,16 +43,17 @@ function doPost(e) {
     var dong = to.getLastRow();
     if (dong > 1 && to.getRange(2, 1, dong - 1, 1).createTextFinder(d.ma).matchEntireCell(true).findNext()) return tra({ ok: true });
 
-    var hang = 0, la = false;
+    var hang = 0, la = false, treo = d.mon.some(function (m) { return !GIA[m.ma]; }) ? giaTuTreo() : {};
     d.mon.forEach(function (m) {
       var sl = Math.floor(Number(m.sl));
-      if (!GIA[m.ma] || !(sl > 0)) la = true; else hang += GIA[m.ma] * sl;
+      var gia = GIA[m.ma] || treo[m.ma];
+      if (!gia || !(sl > 0)) la = true; else hang += gia * sl;
     });
     var phi = d.giao === 'Giao nhanh' ? PHI.nhanh : hang >= PHI.mienTu ? 0 : PHI.thuong;
     var doTien = la ? 'có món lạ, xem lại' : hang + phi === Number(d.tong) ? 'đúng' : 'lệch, đúng ra là ' + (hang + phi);
 
     to.appendRow([chu(d.ma), new Date(), chu(d.ten), chu(d.dienThoai), chu(d.diaChi),
-      chu(d.mon.map(function (m) { return m.sl + ' x ' + m.ten + ', ' + m.tenMau + ', size ' + m.size + ', ' + m.tenCuc + ' ở chiếc thứ ' + m.chiecThu; }).join('\n')),
+      chu(d.mon.map(function (m) { return m.sl + ' x ' + m.ten + ', ' + m.tenMau + ', size ' + m.size + (m.tenCuc ? ', ' + m.tenCuc : ''); }).join('\n')),
       Number(d.tong) || 0, doTien, chu(d.giao), chu(d.tra), chu(d.ghiChu)]);
 
     // đơn đã ghi rồi, thư gửi không được thì cũng không báo lỗi cho khách
@@ -60,6 +65,19 @@ function doPost(e) {
   } finally {
     khoa.releaseLock();
   }
+}
+
+// Giá của đồ treo bằng ảnh chụp, đọc từ chính trang web rồi nhớ trong 5 phút
+function giaTuTreo() {
+  if (!TRANG_WEB) return {};
+  var nho = CacheService.getScriptCache(), cu = nho.get('gia'), gia = {};
+  if (cu) return JSON.parse(cu);
+  try {
+    var t = UrlFetchApp.fetch(TRANG_WEB.replace(/\/+$/, '') + '/du-lieu/hang-moi.js').getContentText();
+    JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)).mon.forEach(function (m) { gia[m.ma] = m.gia; });
+    nho.put('gia', JSON.stringify(gia), 300);
+  } catch (loi) { console.warn(loi); }
+  return gia;
 }
 
 // Dấu nháy đứng đầu để Sheet coi là chữ: giữ được số 0 đầu số điện thoại, và không chạy thứ khách gõ như một công thức

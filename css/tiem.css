@@ -25,6 +25,7 @@
   --chi-dam: #C22C1A;
   --nen-dau: var(--bo); /* màu dải đầu trang, trang nào cần khác thì đặt lại ở thẻ body */
   --le: max(20px, 5vw);
+  --kep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -24 24 54'%3E%3Cpath d='M-7-20H7L9 6L6 26H-6L-9 6Z' fill='%23C98B4B'/%3E%3Cpath d='M-7-20H0V26H-6L-9 6Z' fill='%23E8B064'/%3E%3Cpath d='M-9 0H9' stroke='%238C8490' stroke-width='4'/%3E%3C/svg%3E"); /* kẹp gỗ */
   --dau: 72px;
   --to: 'Calistoga', 'Palatino Linotype', Georgia, serif;
   --thuong: 'Livvic', 'Segoe UI', system-ui, sans-serif;
@@ -71,27 +72,36 @@ button { cursor: pointer; }
 .ten { display: inline-flex; align-items: center; gap: 10px; font: 400 27px/1 var(--to); text-decoration: none; white-space: nowrap; }
 .ten { min-width: 0; min-height: 44px; }
 .ten-cuc, .dau-muc, .dau-mo, .dau-gio, .dau-gio b { flex: none; }
-.ten-dai { font-size: 20px; line-height: 1.08; white-space: normal; text-wrap: balance; max-width: 14em; } /* tên tiệm dài hơn mười chữ thì xuống dòng */
+.ten-vua { font-size: 26px; }
+.ten-dai { font-size: 20px; line-height: 1.08; white-space: normal; text-wrap: balance; max-width: 14em; } /* tên tiệm dài hơn mười tám chữ thì xuống dòng */
 .ten .cuc { width: 34px; height: 37px; transition: transform .6s cubic-bezier(.3, 1.6, .5, 1); }
 .ten:hover .cuc { transform: rotate(120deg); }
 .dau-muc { display: flex; gap: clamp(14px, 2.2vw, 32px); margin-left: auto; }
 .dau-muc a { padding: 10px 2px; text-decoration: none; font-weight: 700; font-size: 16px; white-space: nowrap; background: repeating-linear-gradient(90deg, var(--chi) 0 8px, transparent 8px 13px) left calc(100% - 7px) / 0 2.5px no-repeat; transition: background-size .3s; }
 .dau-muc a:hover, .dau-muc a[aria-current] { background-size: 100% 2.5px; }
+.loi-chu { display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 40px; padding: 4px 15px 4px 12px; border-radius: 99px; box-shadow: inset 0 0 0 2px var(--man); font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; }
+.loi-chu svg { width: 25px; height: 20px; }
+.dau .loi-chu:hover, .dau .loi-chu[aria-current] { background: var(--man); color: var(--bo); }
 .dau-gio { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; text-decoration: none; }
 .dau-gio b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--chi-dam); color: #fff; font-size: 15px; line-height: 1; box-shadow: inset 0 0 0 3px var(--chi-dam), inset 0 0 0 4.5px #ffffff80; }
 .dau-mo { display: none; min-height: 44px; margin-left: auto; padding: 0 6px; border: 0; background: none; font-weight: 700; }
 .menu { position: fixed; inset: var(--dau) 0 0; z-index: 39; display: flex; flex-direction: column; background: var(--nen-dau); padding: 12px var(--le) 40px; overflow-y: auto; }
 .menu a { padding: 16px 0; border-bottom: 2px dashed #3D0F2440; font: 400 32px/1.2 var(--to); text-decoration: none; }
+@media (max-width: 1180px) {
+  .dau-muc, .dau .loi-chu { display: none; }
+  .dau-mo { display: block; }
+}
 @media (max-width: 900px) {
   :root { --dau: 64px; }
   .dau { gap: 18px; }
-  .dau-muc { display: none; }
-  .dau-mo { display: block; }
   .ten { font-size: 24px; }
   .ten-dai { font-size: 17px; }
 }
-@media (max-width: 350px) { .dau { gap: 9px; } .ten { gap: 7px; font-size: 21px; } .ten .cuc { width: 28px; height: 31px; } .ten-dai { font-size: 14.5px; } .dau-mo { padding: 0; } }
-@media (min-width: 901px) { .menu { display: none !important; } }
+@media (max-width: 460px) { .ten-vua { font-size: 21px; line-height: .98; white-space: normal; max-width: 5.6em; } }
+@media (max-width: 350px) { .dau { gap: 9px; } .ten { gap: 7px; font-size: 21px; } .ten .cuc { width: 28px; height: 31px; } .ten-vua { font-size: 19px; } .ten-dai { font-size: 14.5px; } .dau-mo { padding: 0; } }
+@media (min-width: 1181px) { .menu { display: none !important; } }
+.menu .loi-chu { gap: 14px; min-height: 0; padding: 16px 0; border-radius: 0; box-shadow: none; white-space: normal; }
+.menu .loi-chu svg { width: 34px; height: 27px; }
 
 /* ---------- bức tường và dây phơi ---------- */
 .tuong { --w: clamp(250px, 26vw, 420px); --y0: 34px; --vong: clamp(36px, 5vw, 74px); position: relative; isolation: isolate; background: var(--bo); overflow: hidden; overflow: clip; min-height: clamp(620px, calc(100svh - var(--dau)), 860px); display: flex; align-items: center; }
@@ -318,6 +328,7 @@ select:focus-visible { border-radius: 99px; }
 .chan-chi { position: absolute; right: 0; top: 0; width: max(100%, 900px); max-width: none; height: 130px; pointer-events: none; }
 .chan-luoi { position: relative; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, .8fr) minmax(0, .9fr) minmax(0, 1.2fr); gap: 36px 40px; }
 .chan-ten { font: 400 clamp(52px, 7vw, 96px)/1 var(--to); }
+.chan-ten.ten-vua { font-size: clamp(46px, 5.2vw, 72px); }
 .chan-ten.ten-dai { font-size: clamp(38px, 4.4vw, 60px); line-height: 1.05; max-width: none; overflow-wrap: break-word; }
 .chan-dau p + p { margin-top: 16px; max-width: 24em; }
 .chan-nhan { display: flex; gap: 18px; font-weight: 700; }
@@ -326,7 +337,7 @@ select:focus-visible { border-radius: 99px; }
 .chan nav a:hover, .chan address a:hover { text-decoration: underline; }
 .chan address { font-style: normal; }
 .chan address p { padding: 7px 0; }
-.chan-mau { position: relative; margin-top: 46px; padding-top: 20px; font-size: 15px; color: #E9C9A6; background: repeating-linear-gradient(90deg, #FFE38F55 0 10px, transparent 10px 17px) 0 0 / 100% 2px no-repeat; }
+.chan-mau { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 30px; margin-top: 46px; padding-top: 20px; font-size: 15px; color: #E9C9A6; background: repeating-linear-gradient(90deg, #FFE38F55 0 10px, transparent 10px 17px) 0 0 / 100% 2px no-repeat; }
 @media (max-width: 640px) { .chan-chi { right: auto; left: -190px; width: 900px; } }
 @media (max-width: 960px) { .chan-luoi { grid-template-columns: 1fr 1fr; } .chan-dau, .chan address { grid-column: 1 / -1; } .chan { padding-top: 116px; } }
 

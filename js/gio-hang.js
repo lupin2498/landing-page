@@ -1,8 +1,7 @@
 /* gio-hang.js: xem lại, đổi size, thêm bớt số lượng trước khi đặt. */
-(function () {
+window.KHO.san(function () {
   'use strict';
-  const { $, an, tien, tim, gio, hinhMon, linkSp, oSoLuong, hetSize, hienBao, phiGiao, goiCuc } = window.CHUNG;
-  const { DANG } = window.VE;
+  const { $, an, tien, tim, gio, hinhMon, linkSp, oSoLuong, hetSize, hienBao, phiGiao, tenKhau } = window.CHUNG;
   const { SIZE, TIEM } = window;
   const cho = $('#gio');
 
@@ -14,11 +13,11 @@
   }
 
   function dong(d, i) {
-    const sp = tim(d.ma), m = sp.mau[d.mau], het = hetSize(sp, d.mau), D = DANG[sp.dang];
+    const sp = tim(d.ma), m = sp.mau[d.mau], het = hetSize(sp, d.mau), khau = tenKhau(d);
     return `<li class="mon-gio" data-i="${i}">
       <a class="mon-gio-hinh" href="${linkSp(sp.ma, d.mau)}" tabindex="-1" aria-hidden="true" style="--nen:${m.nen}">${hinhMon(sp, d.mau, { cuc: d.cuc, viTri: d.viTri, nhan: false })}</a>
       <div class="mon-gio-chu"><h2><a href="${linkSp(sp.ma, d.mau)}">${an(sp.ten)}</a></h2>
-        <p>${an(m.ten)}. ${an(goiCuc(d.cuc).replace('c', 'C'))}, chiếc thứ ${(D.cuc[d.viTri] ? d.viTri : D.lac) + 1}.</p>
+        <p>${an(m.ten)}.${khau ? ` ${an(khau.replace('c', 'C'))}.` : ''}</p>
         <label>Size<select data-size aria-label="Size của ${an(sp.ten)}">${SIZE.map(z => `<option${z.s === d.size ? ' selected' : ''}${het.includes(z.s) ? ' disabled' : ''}>${z.s}</option>`).join('')}</select></label></div>
       <div class="mon-gio-so">${oSoLuong(d.sl, 'Số lượng ' + sp.ten)}<button class="nut-chu" type="button" data-bo aria-label="Bỏ ${an(sp.ten)} khỏi giỏ">Bỏ ra</button></div>
       <p class="mon-gio-gia">${tien(sp.gia * d.sl)}</p>
@@ -67,4 +66,4 @@
     gio.ghi(g); ve(`[data-i="${Math.min(i, g.length - 1)}"] [data-size]`);
   });
   ve();
-})();
+});

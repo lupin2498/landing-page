@@ -1,10 +1,10 @@
 /* tiem.js: thông tin của tiệm. Sửa ở đây là cả trang đổi theo. */
 window.TIEM = {
-  ten: 'Tiệm Cúc',
+  ten: "Doleres's shop",
 
   /* Liên hệ (đang là ví dụ, nhớ thay bằng thông tin thật) */
   dienThoai: '0123 456 789',
-  email: 'chao@tiemcuc.example',
+  email: 'chao@doleres.example',
   diaChi: 'Số 12, ngõ Cúc Áo, Hà Nội',
   gioMo: '9:00 đến 21:00, cả tuần',
 
@@ -20,6 +20,10 @@ window.TIEM = {
      Cách nối với Google Sheet nằm trong README.md, mục "Nhận đơn". */
   noiNhanDon: '',
 
-  /* Đang là bản mẫu: hiện dòng nhắc ở chân trang. Đổi thành false khi mở bán thật. */
+  /* Kho GitHub chứa trang này, dạng 'tên-tài-khoản/tên-kho'. Trang Treo đồ ghi đồ mới vào đây để khách nào cũng thấy.
+     Trang chạy ở địa chỉ tên-tài-khoản.github.io thì tự nhận ra, dòng này để dùng cho tên miền riêng. */
+  khoGitHub: 'lupin2498/landing-page',
+
+  /* Đang là bản mẫu: hiện dòng nhắc ở chân trang và nút Treo đồ trên đầu trang. Đổi thành false khi mở bán thật. */
   banMau: true
 };

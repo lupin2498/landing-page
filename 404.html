@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Không tìm thấy trang | Tiệm Cúc</title>
+<title>Không tìm thấy trang | Doleres's shop</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFE38F">
 <link rel="apple-touch-icon" href="anh/bieu-tuong.png">
@@ -22,6 +22,8 @@
 <script src="js/tiem.js"></script>
 <script src="js/ve.js"></script>
 <script src="js/hang.js"></script>
+<script src="du-lieu/hang-moi.js"></script>
+<script src="js/kho.js"></script>
 <script src="js/canh.js"></script>
 <script src="js/chung.js"></script>
 
@@ -38,7 +40,7 @@
 <script>
   // Chiếc áo thiếu một chiếc cúc, chiếc đó đang lăn dưới sàn
   (function () {
-    var C = window.CHUNG, sp = C.tim('so-mi-la-sen-mo'), k = C.cucCua(sp), cho = C.$('#lac-day');
+    var C = window.CHUNG, sp = window.HANG_MAU.find(function (h) { return h.ma === 'so-mi-la-sen-mo'; }), k = C.cucCua(sp), cho = C.$('#lac-day');
     cho.innerHTML = C.DAY + '<span class="lac-ao">' + C.hinhMon(sp, 0, { cuc: k, nhan: false, ve: true }) + '</span><span class="lac-cuc">' + window.VE.cucSvg(k, { khau: false }) + '</span>';
     var g = C.$('.lac-ao [data-lac]'), t = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     var d = window.VE.DANG[sp.dang], x = d.cuc[d.lac][0], y = d.cuc[d.lac][1];

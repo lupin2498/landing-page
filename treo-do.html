@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treo đồ | Doleres's shop</title>
+<meta name="description" content="Dành cho chủ tiệm: chọn ảnh quần áo, tiệm tự cắt nền rồi xếp vào cửa hàng, trang bán, giỏ hàng và chỗ ướm thử.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E4DAF5">
+<link rel="apple-touch-icon" href="anh/bieu-tuong.png">
+<link rel="stylesheet" href="css/tiem.css">
+<link rel="stylesheet" href="css/trang.css">
+<link rel="stylesheet" href="css/do-moi.css">
+</head>
+<body style="--nen-dau: var(--tim)">
+<script src="js/tiem.js"></script>
+<script src="js/ve.js"></script>
+<script src="js/hang.js"></script>
+<script src="du-lieu/hang-moi.js"></script>
+<script src="js/kho.js"></script>
+<script src="js/canh.js"></script>
+<script src="js/chung.js"></script>
+
+<main id="noi-dung">
+  <section class="td-tuong" id="tuong" aria-labelledby="tieu-de">
+    <div class="khung td-luoi">
+      <div class="td-chu">
+        <h1 id="tieu-de">Treo đồ mới lên tiệm</h1>
+        <p>Chọn ảnh chụp quần áo. Tiệm tự cắt nền, móc lên dây, rồi xếp vào cửa hàng, giỏ hàng và chỗ ướm thử.</p>
+        <input class="an" id="chon-anh" type="file" accept="image/jpeg,image/png,image/webp" multiple><label class="nut" for="chon-anh">Chọn ảnh</label>
+        <p class="td-nho">Hoặc kéo ảnh thả vào đây. Chọn nhiều ảnh một lúc cũng được. Ảnh được cắt ngay trên máy bạn.</p>
+      </div>
+      <div class="td-day" id="day"></div>
+    </div>
+  </section>
+
+  <div id="phieu"></div>
+
+  <section class="td-meo" id="meo" aria-labelledby="tieu-de-meo">
+    <div class="khung">
+      <h2 id="tieu-de-meo">Chụp sao cho dễ cắt</h2>
+      <ul>
+        <li><b>Trải phẳng hoặc móc lên tường</b>Lấy trọn món đồ, đừng để tay áo ra ngoài ảnh.</li>
+        <li><b>Nền trơn, khác màu đồ</b>Áo trắng đặt lên ga giường màu, đầm tối treo trước tường sáng.</li>
+        <li><b>Chụp thẳng, đủ sáng</b>Đứng ngay phía trên hoặc ngay trước mặt, cạnh cửa sổ là đẹp nhất.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="td-kho" id="kho" aria-labelledby="tieu-de-kho"></section>
+</main>
+
+<script>CHUNG.chanTrang();</script>
+<script src="js/nguoi.js"></script>
+<script src="js/cat-nen/xu-ly.js"></script>
+<script src="js/cat-nen/goi.js"></script>
+<script src="js/kho-chu.js"></script>
+<script src="js/treo-do.js"></script>
+</body>
+</html>
