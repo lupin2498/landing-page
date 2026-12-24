@@ -39,7 +39,7 @@
     g.imageSmoothingQuality = 'high'; g.drawImage(a, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
     return c;
   }
-  /* Cắt nền một tấm canvas. Nhiều ảnh thì xếp hàng làm lần lượt. Trả về { px, w, h, al } hoặc null nếu không thấy món đồ nào. */
+  /* Cắt nền một tấm canvas. Nhiều ảnh thì xếp hàng làm lần lượt. Trả về { px, w, h, al, vung } hoặc null nếu không thấy món đồ nào. */
   function cat(canvas) {
     const viec = async () => { const f = await san(), w = canvas.width, h = canvas.height; return f(canvas.getContext('2d').getImageData(0, 0, w, h).data, w, h); };
     return hang = hang.then(viec, viec);

@@ -218,7 +218,7 @@ window.KHO.san(function () {
     } else hinh.innerHTML = `<div class="sp-ghim"><img src="${an(KHO.url(m.anh[0]))}" alt="${an(p.r.ten)}"></div>`;
     if (che === 'chinh') {
       cc.innerHTML = `<p class="td-bao">Kéo món đồ tới chỗ vừa ý. Trên bàn phím thì dùng phím mũi tên.</p>
-        <div class="td-keo-thanh"><label for="td-to">To nhỏ</label><input id="td-to" type="range" min="60" max="160" step="1" value="${Math.round(m.cat.s / (m.s0 || m.cat.s) * 100)}"><label for="td-xoay">Xoay</label><input id="td-xoay" type="range" min="-30" max="30" step=".5" value="${m.cat.r}"></div>
+        <div class="td-hang"><span class="td-keo-thanh"><label for="td-to">To nhỏ</label><input id="td-to" type="range" min="60" max="160" step="1" value="${Math.round(m.cat.s / (m.s0 || m.cat.s) * 100)}"></span><span class="td-keo-thanh"><label for="td-xoay">Xoay</label><input id="td-xoay" type="range" min="-30" max="30" step=".5" value="${m.cat.r}"></span></div>
         <div class="td-hang"><button class="nut nut-nho" type="button" data-che="">Xong</button><button class="nut-chu" type="button" data-ve-cu>Để tiệm tự canh</button></div>`;
       const s = $('.sp-treo .mon', hinh); s.setAttribute('tabindex', '0'); s.setAttribute('aria-label', 'Món đồ, dùng phím mũi tên để dời'); s.focus({ preventScroll: true });
       return;

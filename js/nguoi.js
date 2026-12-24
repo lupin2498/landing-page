@@ -84,17 +84,19 @@
      bo: { mon: [{ sp, mau, cuc, viTri, dx, dy, k }], dau: loại cúc làm đầu, soVin: áo cho vào quần } */
   const dangMon = m => window.CHUNG.dangCua(m.sp, m.mau);
   const thuTu = (bo, m) => bo.soVin && m.sp.loai === 'ao' ? .5 : LOP[m.sp.loai];
-  function maoMon(m) { // chỗ đặt của một món, tính cả phần khách tự kéo và chỉnh to nhỏ
-    const y = oEo(m.sp.loai) ? EO : 0, k = m.k || 1, tamY = oEo(m.sp.loai) ? 78 : 96;
-    return `translate(${(m.dx || 0).toFixed(1)} ${(y + (m.dy || 0)).toFixed(1)})${k !== 1 ? ` translate(200 ${tamY}) scale(${k}) translate(-200 ${-tamY})` : ''}`;
+  /* Chỗ đặt của một món, tính cả phần khách tự kéo và chỉnh to nhỏ.
+     goc: hàm trả về phép dời gốc cho nửa trên hoặc nửa dưới, dùng khi mặc lên ảnh của khách thay vì lên ma-nơ-canh. */
+  function maoMon(m, goc) {
+    const eo = oEo(m.sp.loai), k = m.k || 1, tamY = eo ? 78 : 96;
+    return `translate(${(m.dx || 0).toFixed(1)} ${(m.dy || 0).toFixed(1)}) ${goc ? goc(eo) : `translate(0 ${eo ? EO : 0})`}${k !== 1 ? ` translate(200 ${tamY}) scale(${k}) translate(-200 ${-tamY})` : ''}`;
   }
   function lopDo(bo) {
     const mon = bo.mon.filter(m => dangMon(m) !== 'trong').sort((a, b) => thuTu(bo, a) - thuTu(bo, b));
     const n = mon.map(m => ({ m, n: noiDung(dangMon(m), m.sp.mau[m.mau].vai, { moc: false, tach: true, cuc: m.cuc === undefined ? window.CHUNG.cucCua(m.sp) : m.cuc, viTri: m.viTri }) }));
     // áo khoác tay dài phủ ngoài thì phần tay áo bên trong thò ra hai bên được giấu đi
     const khoac = mon.find(m => m.sp.loai === 'khoac'), k = khoac && boDo(dangMon(khoac)), giau = k && [k.t, k.p].every(t => t && t[0] > 150) ? 'giau' + (++dem) : null;
-    const A = giau && DANG[dangMon(khoac)], che = giau ? `<clipPath id="${giau}"><path d="M136 40H264V330H480V760H-80V330H136z"/><path transform="${maoMon(khoac)}${A.anh ? ' ' + datAnh(A.anh) : ''}" d="${A.anh ? A.anh.d : vienDang(A)}"/></clipPath>` : '';
-    const boc = (x, t) => t && `<g data-mon="${x.m.sp.ma}"${giau && x.m !== khoac && !oEo(x.m.sp.loai) ? ` clip-path="url(#${giau})"` : ''}><g transform="${maoMon(x.m)}">${t}</g></g>`;
+    const A = giau && DANG[dangMon(khoac)], che = giau ? `<clipPath id="${giau}"><path${bo.goc ? ` transform="${bo.goc(false)}"` : ''} d="M136 40H264V330H480V760H-80V330H136z"/><path transform="${maoMon(khoac, bo.goc)}${A.anh ? ' ' + datAnh(A.anh) : ''}" d="${A.anh ? A.anh.d : vienDang(A)}"/></clipPath>` : '';
+    const boc = (x, t) => t && `<g data-mon="${x.m.sp.ma}"${giau && x.m !== khoac && !oEo(x.m.sp.loai) ? ` clip-path="url(#${giau})"` : ''}><g transform="${maoMon(x.m, bo.goc)}">${t}</g></g>`;
     // tay theo món phủ ngoài cùng có tay áo, chân theo quần
     const vai = mon.filter(m => !oEo(m.sp.loai)).reverse(), doc = b => { for (const m of vai) { const t = boDo(dangMon(m))[b]; if (t) return t; } return null; };
     const quan = mon.find(m => m.sp.loai === 'quan');
@@ -117,5 +119,5 @@
     cu.forEach((c, i) => { const m = moi[i]; c.style.transform = m.style.transform; [...c.children].forEach((x, j) => { const y = m.children[j]; if (x.tagName === 'path' && y) x.setAttribute('d', y.getAttribute('d')); else if (x.tagName === 'g' && !x.classList.length && y) x.setAttribute('transform', y.getAttribute('transform')); }); });
   }
 
-  window.NGUOI = { ve, doi, maoMon, boDo, oEo, EO, KHUNG, LOP };
+  window.NGUOI = { ve, doi, lopDo, maoMon, boDo, oEo, EO, KHUNG, LOP };
 })();

@@ -293,7 +293,8 @@
       return n;
     };
     const vai = (dinhVai(-1) + dinhVai(1)) / 2;
-    if (loai === 'dam' || loai === 'ngu') { const t = Math.min(...[.2, .25, .3, .35, .4, .45, .5].map(rong).filter(v => v > lon * .15)) / 2; return Math.max(4, Math.min(vai * .92, t), t * .72); }
+    const ngang = f => { const q = than(f); return q && q[0] <= x0 && q[1] >= x0 ? q[1] - q[0] + 1 : D.rongHet(f); }; // hàng nào bị cổ chữ V xẻ đôi thì đo từ mép này sang mép kia
+    if (loai === 'dam' || loai === 'ngu') { const t = Math.min(...[.2, .25, .3, .35, .4, .45, .5].map(ngang).filter(v => v > lon * .15)) / 2; return Math.max(4, Math.min(vai * .92, t), t * .72); }
     for (let f = .12; f < .75; f += .01) { // tay áo tách khỏi thân: đo ngay dưới nách
       const r = tai(f), q = than(f); if (r.length >= 3 && q && r[0][1] < q[0] && r.at(-1)[0] > q[1]) return Math.max(4, giua([0, .02, .04, .06, .08].map(g => rong(f + g))) / 2);
     }
@@ -389,7 +390,7 @@
       vung = v;
     }
     const t = Math.min(1, CO / Math.max(vung[2] - vung[0], vung[3] - vung[1])), W = Math.round((vung[2] - vung[0]) * t), H = Math.round((vung[3] - vung[1]) * t), p = thuNho(px, w, vung, W, H);
-    return { px: p, w: W, h: H, al: tinhChinh(p, W, H, m) };
+    return { px: p, w: W, h: H, al: tinhChinh(p, W, H, m), vung }; // vung: chỗ vừa cắt nằm ở đâu trong ảnh đưa vào
   }
   /* Bỏ phần nền thừa quanh món đồ, tìm đường viền, đoán loại và màu */
   function gonLai(px, w, h, al) {

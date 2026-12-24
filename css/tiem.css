@@ -258,7 +258,7 @@ a.treo { pointer-events: auto; }
 .phoi-nut.truoc { left: calc(50% - var(--p) * .53 - 26px); }
 .phoi-nut.sau { right: calc(50% - var(--p) * .53 - 26px); }
 .duoi .phoi-nut { top: 62%; }
-.phoi-ket { display: grid; grid-template-columns: 1fr 1fr auto; gap: 18px 40px; align-items: center; margin-top: 30px; }
+.phoi-ket { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 412px; gap: 18px 36px; align-items: center; margin-top: 30px; }
 .phoi-dong { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .phoi-dong a { display: block; font: 400 22px/1.25 var(--to); text-decoration: none; }
 .phoi-dong a:hover { text-decoration: underline; }
@@ -266,8 +266,9 @@ a.treo { pointer-events: auto; }
 .phoi-dong p { min-width: 0; }
 .phoi-dong label { flex: none; font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; }
 .phoi-chot { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+.phoi-chot .lien { flex-basis: 100%; text-align: right; }
 select { min-height: 46px; padding: 0 38px 0 16px; border: 2px solid var(--man); border-radius: 99px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%233D0F24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 15px center / 12px no-repeat; appearance: none; -webkit-appearance: none; font-weight: 700; }
-@media (max-width: 1080px) { .phoi-ket { grid-template-columns: 1fr 1fr; } .phoi-chot { grid-column: 1 / -1; justify-content: flex-start; } }
+@media (max-width: 1180px) { .phoi-ket { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .phoi-chot { grid-column: 1 / -1; justify-content: flex-start; align-items: center; gap: 10px 20px; } .phoi-chot .lien { flex-basis: auto; } }
 @media (max-width: 720px) {
   .phoi { --p: 62vw; }
   .phoi-dau { grid-template-columns: minmax(0, 1fr); }
