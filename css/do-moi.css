@@ -271,7 +271,7 @@
   .ut-tu { padding-bottom: 0; }
   .ut-chot { position: sticky; bottom: 0; z-index: 2; margin-inline: -8px; padding: 14px 8px max(18px, env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, #fff 14px); }
 }
-.ut-trong { padding-block: clamp(60px, 9vw, 130px); text-align: center; }
+.ut-trong { grid-column: 1 / -1; padding-block: clamp(60px, 9vw, 130px); text-align: center; }
 .ut-trong p { margin: 12px 0 22px; }
 @media (max-width: 900px) {
   .ut { grid-template: "dau" auto "buong" auto "tu" auto / minmax(0, 1fr); }

@@ -139,8 +139,9 @@
           <nav aria-label="Giúp bạn"><h2>Giúp bạn</h2><a href="uom-thu.html">Ướm thử</a><a href="chon-size.html">Chọn size</a><a href="ho-tro.html#giao-hang">Giao hàng</a><a href="ho-tro.html#doi-tra">Đổi trả</a><a href="ho-tro.html#dut-cuc">Đứt cúc</a><a href="chuyen-cuc.html">Chuyện chiếc cúc</a></nav>
           <address><h2>Ghé tiệm</h2><p>${an(T.diaChi)}</p><p>Mở cửa ${an(T.gioMo)}</p><a href="tel:${T.dienThoai.replace(/\D/g, '')}">${an(T.dienThoai)}</a><a href="mailto:${an(T.email)}">${an(T.email)}</a></address>
         </div>
-        <div class="khung chan-mau">${T.banMau ? '<p>Đây là bản mẫu. Địa chỉ, số điện thoại và mười bốn món vẽ tay đều là ví dụ.</p>' : ''}<a href="treo-do.html">Dành cho chủ tiệm: treo đồ mới</a></div>
+        <div class="khung chan-mau">${T.banMau ? '<p data-ban-mau>Đây là bản mẫu.</p>' : ''}<a href="treo-do.html">Dành cho chủ tiệm: treo đồ mới</a></div>
       </footer>`);
+    KHO.san(() => { const b = $('[data-ban-mau]'); if (b) b.textContent = `Đây là bản mẫu. ${KHO.anMau() ? 'Địa chỉ và số điện thoại đều' : 'Địa chỉ, số điện thoại và mười bốn món vẽ tay đều'} là ví dụ.`; });
     KHO.san(() => { $('[data-loai-chan]').outerHTML = Object.entries(window.LOAI).filter(([k]) => HANG.some(h => h.loai === k)).map(([k, t]) => `<a href="cua-hang.html?loai=${k}">${t}</a>`).join('') || '<a href="cua-hang.html">Cả tiệm</a>'; });
   }
 
@@ -199,6 +200,18 @@
       if (nen[i] !== m.nen) { el.style.setProperty('--nen', nen[i]); const b = $('.o-mon .bong g', el); if (b) { b.setAttribute('fill', mauBong(nen[i])); b.setAttribute('stroke', mauBong(nen[i])); $('.bong > path', el)?.setAttribute('stroke', mauBong(nen[i])); } }
     });
   };
+  /* Ô lấp chỗ trống cuối lưới: con mèo và lời nhắn. Lưới đổi số cột thì ô này tự giãn theo. */
+  const doLuoi = new ResizeObserver(d => d.forEach(x => dayLuoi(x.target)));
+  function dayLuoi(luoi) {
+    const o = $('.o-meo', luoi);
+    if (!o) return;
+    const cot = getComputedStyle(luoi).gridTemplateColumns.split(' ').length, so = $$('.o', luoi).length + $$('.o-to', luoi).length * 3, thua = (cot - so % cot) % cot; // ô to chiếm chỗ bốn ô nhỏ
+    o.hidden = !thua; o.style.gridColumn = `span ${thua || 1}`; o.classList.toggle('rong', thua > 1);
+  }
+  function themNhan(luoi) {
+    luoi.insertAdjacentHTML('beforeend', `<div class="o-meo"><p><b>Chưa thấy món ưng ý?</b>Nhắn kiểu đồ bạn đang tìm, tiệm may được thì may.</p><a class="lien" href="ho-tro.html#lien-he">Nhắn tiệm</a>${window.CANH.phunSon}${window.CANH.meo}</div>`);
+    dayLuoi(luoi); doLuoi.observe(luoi);
+  }
 
   document.addEventListener('click', e => {
     const el = e.target.closest('.o');
@@ -260,7 +273,7 @@
     return { i, size: S[i]?.s || null, theo, vuotCo: i >= S.length };
   }
 
-  window.CHUNG = { $, $$, an, tien, khongDau, kho, itDong, thamSo, tim, linkSp, cucCuaBan, chonCuc, cucCua, goiCuc, gio, o, doO, hinhMon, mauBong, themVaoGio, hienBao, goiYSize, chanTrang, DAY,
+  window.CHUNG = { $, $$, an, tien, khongDau, kho, itDong, thamSo, tim, linkSp, cucCuaBan, chonCuc, cucCua, goiCuc, gio, o, doO, themNhan, hinhMon, mauBong, themVaoGio, hienBao, goiYSize, chanTrang, DAY,
     bangCuc, oSoLuong, sizeCuaBan, nhoSize, hetSize, coAnh, dangCua, coDang, dayTrong, phiGiao, mocNho, tenKhau };
   dauTrang();
 })();

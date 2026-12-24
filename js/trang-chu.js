@@ -1,7 +1,7 @@
 /* trang-chu.js: dây phơi đung đưa, lưới hàng mới, hình mổ xẻ, ô đo size nhanh. */
 window.KHO.san(function () {
   'use strict';
-  const { $, $$, an, tim, doO, linkSp, hinhMon, itDong, goiYSize, dangCua, coDang } = window.CHUNG;
+  const { $, $$, an, tim, doO, themNhan, linkSp, hinhMon, itDong, goiYSize, dangCua, coDang } = window.CHUNG;
   const { bong, cuc, cucSvg } = window.VE;
   const HANG = window.HANG;
 
@@ -29,13 +29,13 @@ window.KHO.san(function () {
     xepDay();
   }
   function xepDay() {
-    if (!treo.length) return; // món đầu đứng ngay sau khối chữ, các món sau nối tiếp cho tới mép phải
-    const W = tuong.clientWidth, w = treo[0].el.offsetWidth, chu = $('.tuong-chu').getBoundingClientRect();
-    let x = vua.matches ? w * .41 : chu.right + w * .37;
-    treo.forEach(m => {
-      const hien = x - w * .42 < W;
+    if (!treo.length) return;
+    // món đầu đứng ngay sau khối chữ, các món sau nối tiếp cho tới mép phải. Tiệm mới có vài món thì chia đều cho khỏi trống một bên.
+    const W = tuong.clientWidth, w = treo[0].el.offsetWidth, trai = vua.matches ? 0 : $('.tuong-chu').getBoundingClientRect().right;
+    const dau = trai + w * (vua.matches ? .41 : .37), buoc = w * .765, it = dau + buoc * (treo.length - 1) + w * .42 < W, o = (W - trai) / treo.length;
+    treo.forEach((m, i) => {
+      const x = it ? trai + o * (i + .5) : dau + buoc * i, hien = x - w * .42 < W;
       [m.el, m.bong].forEach(n => { n.hidden = !hien; n.style.setProperty('--x', (x / W).toFixed(4)); });
-      x += w * .765;
     });
   }
   const tuong = $('.tuong');
@@ -75,6 +75,7 @@ window.KHO.san(function () {
   // đồ tự treo đứng đầu. Số ô chọn sao cho hàng cuối không bị hụt: một ô to và tám ô nhỏ, hoặc bốn ô nhỏ
   const moiVe = [...HANG.filter(h => h.tuTreo), ...DAU.map(tim).filter(Boolean)], soO = moiVe.length >= 9 ? 9 : moiVe.length >= 5 ? 5 : moiVe.length;
   doO($('#luoi-moi'), moiVe.slice(0, soO), (sp, i) => ({ to: soO >= 5 && i === 0 }));
+  if (soO) themNhan($('#luoi-moi')); else $('#luoi-moi').closest('section').hidden = true;
 
   /* ---------- mổ xẻ một chiếc đầm ---------- */
   const DIEM = [

@@ -51,14 +51,6 @@
 #luoi-hang .o-mon { animation: treo-len 1.5s cubic-bezier(.36, 0, .4, 1) calc(var(--i, 0) * 45ms) backwards; }
 #luoi-hang .o:hover .o-mon { animation: dua 1.9s cubic-bezier(.36, 0, .4, 1); }
 @keyframes treo-len { 0% { transform: rotate(5deg); } 30% { transform: rotate(-3.2deg); } 55% { transform: rotate(1.9deg); } 78% { transform: rotate(-.8deg); } }
-.o-meo { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 300px; padding: 34px 24px 150px; background: linear-gradient(var(--bo) 0 calc(100% - 74px), #6FA6D6 calc(100% - 74px) calc(100% - 70px), var(--troi-dam) calc(100% - 70px) calc(100% - 26px), var(--troi) calc(100% - 26px)); overflow: hidden; overflow: clip; }
-.o-meo b { display: block; font: 400 25px/1.2 var(--to); margin-bottom: 6px; }
-.o-meo p { max-width: 19em; }
-.o-meo .meo { position: absolute; right: 22px; bottom: 12px; width: 104px; }
-.o-meo.rong { padding: 48px 44px; padding-right: 230px; }
-.o-meo.rong b { font-size: 32px; }
-.o-meo.rong .meo { right: 60px; width: 150px; }
-@media (max-width: 720px) { .o-meo { padding: 24px 14px 150px; } .o-meo .meo { width: 88px; right: 10px; } .o-meo.rong { padding: 30px 20px 150px; } .o-meo b { font-size: 21px; } }
 .trong-tron { display: grid; justify-items: center; gap: 14px; padding: 12px 0 90px; text-align: center; background: var(--kem); }
 .trong-tron > :not(.day-trong) { margin-inline: var(--le); }
 .trong-tron p { max-width: 30em; }
@@ -66,9 +58,6 @@
 .day-trong { position: relative; width: 100%; height: 84px; }
 .day-trong > svg:first-child { width: 100%; height: 60px; overflow: visible; }
 .day-trong .kep { position: absolute; width: 24px; height: 54px; margin: -24px 0 0 -12px; }
-.o-meo .phun-son { display: none; }
-.o-meo.rong .phun-son { display: block; position: absolute; left: 44px; bottom: 92px; width: 190px; opacity: .32; rotate: -2deg; }
-@media (max-width: 720px) { .o-meo.rong .phun-son { left: 20px; width: 120px; } }
 
 /* ---------- một món ---------- */
 .sp { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr); align-items: start; }

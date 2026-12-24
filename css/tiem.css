@@ -187,6 +187,7 @@ a.treo { pointer-events: auto; }
 .o-mon .bong { position: absolute; left: 5cqi; top: 5cqi; }
 .o-mon .mon { position: relative; }
 .o-anh, .o-anh img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.o-anh { height: calc(100% - 14px); } /* chừa một khoảng cho tên món bên dưới khỏi dính vào ảnh */
 .o:hover .o-mon { animation: dua 1.9s cubic-bezier(.36, 0, .4, 1); }
 @keyframes dua { 18% { transform: rotate(-3.4deg); } 42% { transform: rotate(2.5deg); } 64% { transform: rotate(-1.5deg); } 84% { transform: rotate(.7deg); } }
 .o-chu { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 44px; column-gap: 10px; padding: 0 20px 20px; margin-top: auto; }
@@ -230,6 +231,17 @@ a.treo { pointer-events: auto; }
   .o-to h3 { font-size: 29px; }
   .o-to .o-hinh { min-height: 114cqi; }
 }
+/* ô con mèo lấp chỗ trống cuối lưới */
+.o-meo { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 300px; padding: 34px 24px 150px; background: linear-gradient(var(--bo) 0 calc(100% - 74px), #6FA6D6 calc(100% - 74px) calc(100% - 70px), var(--troi-dam) calc(100% - 70px) calc(100% - 26px), var(--troi) calc(100% - 26px)); overflow: hidden; overflow: clip; }
+.o-meo b { display: block; font: 400 25px/1.2 var(--to); margin-bottom: 6px; }
+.o-meo p { max-width: 19em; }
+.o-meo .meo { position: absolute; right: 22px; bottom: 12px; width: 104px; }
+.o-meo .phun-son { display: none; }
+.o-meo.rong { padding: 48px 44px; padding-right: 230px; }
+.o-meo.rong b { font-size: 32px; }
+.o-meo.rong .meo { right: 60px; width: 150px; }
+.o-meo.rong .phun-son { display: block; position: absolute; left: 44px; bottom: 92px; width: 190px; opacity: .32; rotate: -2deg; }
+@media (max-width: 720px) { .o-meo { padding: 24px 14px 150px; } .o-meo .meo { width: 88px; right: 10px; } .o-meo.rong { padding: 30px 20px 150px; } .o-meo b { font-size: 21px; } .o-meo.rong .phun-son { left: 20px; width: 120px; } }
 
 /* ---------- phối đồ ---------- */
 .phoi-khu { background: var(--hong); padding: clamp(56px, 6.5vw, 96px) 0; overflow: hidden; overflow: clip; }

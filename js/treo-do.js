@@ -73,11 +73,12 @@ window.KHO.san(function () {
     m.goc = g.goc;
   }
   /* Cả quãng đường của một tấm ảnh: đọc, giữ ảnh gốc, cắt nền, đoán loại và màu, tìm chỗ treo */
-  async function catAnh(p, m, tep) {
+  async function catAnh(p, m, tep, coSan) { // coSan: ảnh đã nằm trong món từ trước, chỉ đem ra cắt
     const con = () => P.includes(p) && p.mau.includes(m);
     try {
       const c = await CATNEN.doc(tep, 2400);
-      m.anh = [nhanAnh(await dongAnh(thuNho(c, 1500), .84)), ...m.anh]; m.tt = 'dang'; if (!con()) return;
+      if (!coSan) m.anh = [nhanAnh(await dongAnh(thuNho(c, 1500), .84)), ...m.anh];
+      m.tt = 'dang'; if (!con()) return;
       veDay(); if (p === ht) veSan();
       let k = null, hong = false; try { k = await CATNEN.cat(c); } catch { hong = true; }
       if (!con()) return;
@@ -86,16 +87,16 @@ window.KHO.san(function () {
         if (p.mau[0] === m && p.tuLoai) p.r.loai = g.loai;
         if (m.tuTen) { m.ten = g.mau.ten; m.nhieu = g.mau.nhieu; }
         const thu = KHO.tho().length + P.indexOf(p) + p.mau.indexOf(m); // mỗi món một tường, một cúc cho đỡ lặp
-        m.sac = g.mau.ma; m.nen = chonNen(m.sac, thu); if (p.mau[0] === m && p.tuCuc && p.r.cuc) p.r.cuc = chonCuc(m.sac, thu);
+        m.sac = g.mau.ma; if (!coSan) m.nen = chonNen(m.sac, thu); if (p.mau[0] === m && p.tuCuc && p.r.cuc) p.r.cuc = chonCuc(m.sac, thu);
         await datCat(p, m, g);
         const [d, x] = tam(k.w, k.h); x.putImageData(new ImageData(k.px, k.w, k.h), 0, 0);
         m.vung = { b: await dongAnh(d, .9), w: k.w, h: k.h, al: goiAl(k.al) };
         if (g.cat) m.nhac = 'Món đồ chạm mép ảnh nên có thể bị cụt. Chụp lùi ra một chút rồi đổi ảnh thì đẹp hơn.';
-      } else { m.kieu = 'nguyen'; m.nhac = hong ? 'Trình duyệt này không chạy được phần cắt nền, nên tiệm để nguyên ảnh.' : 'Không tìm ra món đồ trong ảnh, nên tiệm để nguyên ảnh. Muốn treo lên móc thì chụp lại trên nền trơn.'; }
+      } else { m.kieu = 'nguyen'; m.chiu = true; m.nhac = hong ? 'Trình duyệt này không chạy được phần cắt nền, nên tiệm để nguyên ảnh.' : 'Không tìm ra món đồ trong ảnh, nên tiệm để nguyên ảnh. Muốn treo lên móc thì chụp lại trên nền trơn.'; }
       m.tt = 'xong'; if (!con()) return;
       if (p.tuTen) p.r.ten = tenGoi(p);
       nhoPhieu(p, true);
-    } catch (e) { m.tt = 'loi'; m.loi = /\.hei[cf]$/i.test(tep.name || '') ? 'Trình duyệt này không mở được ảnh HEIC của iPhone. Gửi ảnh qua Zalo rồi lưu về, hoặc chụp màn hình tấm ảnh, rồi chọn lại.' : 'Không đọc được ảnh này. Thử một ảnh JPG hoặc PNG.'; }
+    } catch (e) { m.tt = 'loi'; if (coSan) { m.tt = 'xong'; m.kieu = 'nguyen'; m.nhac = 'Chưa mở lại được tấm ảnh cũ để cắt. Bấm “Đổi ảnh” rồi chọn lại tấm đó nhé.'; } else m.loi = /\.hei[cf]$/i.test(tep.name || '') ? 'Trình duyệt này không mở được ảnh HEIC của iPhone. Gửi ảnh qua Zalo rồi lưu về, hoặc chụp màn hình tấm ảnh, rồi chọn lại.' : 'Không đọc được ảnh này. Thử một ảnh JPG hoặc PNG.'; }
     veDay(); if (p === ht) { vePhieu(); $('.sp-treo', cho)?.classList.add('dua'); }
   }
   function nhanTep(ds) {
@@ -225,7 +226,7 @@ window.KHO.san(function () {
     }
     cc.innerHTML = `${m.nhac ? `<p class="td-bao">${an(m.nhac)}</p>` : treo && p.r.cuc ? '<p class="td-bao">Chạm vào đâu trên món đồ, chiếc cúc dời tới đó.</p>' : ''}
       <div class="td-hang">${treo ? '<button class="nut nut-nho" type="button" data-che="chinh">Chỉnh chỗ treo</button><button class="nut nut-nho" type="button" data-che="tay">Tẩy chỗ thừa</button>' : ''}${nutAnh('doi', 'Đổi ảnh')}</div>
-      <fieldset class="td-kieu"><legend class="an">Cách bày</legend><label><input type="radio" name="kieu" value="cat"${m.kieu === 'cat' ? ' checked' : ''}${m.cat ? '' : ' disabled'}><span>Cắt nền, treo móc</span></label><label><input type="radio" name="kieu" value="nguyen"${m.kieu === 'nguyen' ? ' checked' : ''}><span>Để nguyên ảnh</span></label></fieldset>
+      <fieldset class="td-kieu"><legend class="an">Cách bày</legend><label><input type="radio" name="kieu" value="cat"${m.kieu === 'cat' ? ' checked' : ''}${m.chiu ? ' disabled' : ''}><span>Cắt nền, treo móc</span></label><label><input type="radio" name="kieu" value="nguyen"${m.kieu === 'nguyen' ? ' checked' : ''}><span>Để nguyên ảnh</span></label></fieldset>
       <p class="td-bao">${treo ? 'Ảnh có người mặc thì để nguyên sẽ đẹp hơn.' : 'Để nguyên ảnh thì món này không vào chỗ ướm thử được.'}</p>`;
   }
   const nutAnh = (viec, chu) => `<label class="nut nut-nho td-chon"><input type="file" data-chon="${viec}" accept="image/jpeg,image/png,image/webp"><span>${chu}</span></label>`;
@@ -269,6 +270,10 @@ window.KHO.san(function () {
     if (t.name === 'mau') { p.xem = +t.value; vePhieu(); $(`input[name="mau"][value="${p.xem}"]`, cho).focus(); }
     if (t.name === 'size') { m.het = SIZE.map(z => z.s).filter(s => !$(`input[name="size"][value="${s}"]`, cho).checked); doi(); }
     if (t.name === 'nen') { m.nen = t.value; doi(); }
+    if (t.name === 'kieu' && t.value === 'cat' && !m.cat) { // món treo nguyên ảnh từ trước, giờ mới đem cắt
+      const a = m.anh[0]; m.kieu = 'cat'; m.nhac = ''; m.tt = 'dang'; veDay(); vePhieu();
+      catAnh(p, m, ANH.get(a.slice(1)) || await KHO_CHU.layAnh(a).catch(() => null), true); return;
+    }
     if (t.name === 'kieu') { m.kieu = t.value; m.nhac = ''; doi(); $(`input[name="kieu"][value="${m.kieu}"]`, cho).focus(); }
     if (t.name === 'dip') { p.r.dip = $$('input[name="dip"]:checked', cho).map(o => o.value); nhoPhieu(p); }
     if (t.name === 'coCuc') { p.r.cuc = t.checked ? $('input[name="cuc"]:checked', cho).value : ''; p.tuCuc = false; $('#bang-cuc', cho).hidden = !t.checked; KHO.ghi('macdinh', { cuc: t.checked }); doi(); }

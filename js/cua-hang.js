@@ -2,7 +2,7 @@
    nên chép link gửi cho người khác thì họ thấy đúng những gì mình đang thấy. */
 window.KHO.san(function () {
   'use strict';
-  const { $, $$, khongDau, thamSo, tim, doO, DAY, hinhMon, hetSize, coDang } = window.CHUNG;
+  const { $, $$, khongDau, thamSo, tim, doO, themNhan, DAY, hinhMon, hetSize, coDang } = window.CHUNG;
   const { cucSvg } = window.VE;
   const { HANG, LOAI, DIP, SIZE } = window;
 
@@ -80,7 +80,7 @@ window.KHO.san(function () {
     doO(luoi, ds.map(d => d.sp), (sp, i) => ({ mau: ds[i].mau }));
     $$('.o', luoi).forEach((o, i) => o.style.setProperty('--i', i));
     luoi.hidden = !ds.length; trong.hidden = !!ds.length;
-    if (ds.length) themNhan(ds.length); else veTrong(tu.length);
+    if (ds.length) themNhan(luoi); else veTrong(tu.length);
 
     const dangLoc = loc.dip || loc.size || loc.gia || loc.tim;
     $('#dem').textContent = `${ds.length} món${loc.size ? `, còn size ${loc.size}` : ''}`;
@@ -92,20 +92,8 @@ window.KHO.san(function () {
     try { history.replaceState(null, '', q ? '?' + q : location.pathname); } catch { /* mở từ file trên máy thì thôi */ }
   }
 
-  /* Ô lấp chỗ trống cuối lưới: con mèo và lời nhắn */
-  function themNhan() {
-    luoi.insertAdjacentHTML('beforeend', `<div class="o-meo"><p><b>Chưa thấy món ưng ý?</b>Nhắn kiểu đồ bạn đang tìm, tiệm may được thì may.</p><a class="lien" href="ho-tro.html#lien-he">Nhắn tiệm</a>${window.CANH.phunSon}${window.CANH.meo}</div>`);
-    dayLuoi();
-  }
-  function dayLuoi() {
-    const o = $('.o-meo', luoi);
-    if (!o) return;
-    const cot = getComputedStyle(luoi).gridTemplateColumns.split(' ').length, thua = (cot - $$('.o', luoi).length % cot) % cot;
-    o.hidden = !thua; o.style.gridColumn = `span ${thua || 1}`; o.classList.toggle('rong', thua > 1);
-  }
-  new ResizeObserver(dayLuoi).observe(luoi);
-
   function veTrong(coTim) {
+    if (!HANG.length) { trong.innerHTML = window.CHUNG.dayTrong + '<h2>Dây phơi đang trống</h2><p>Tiệm chưa treo món nào. Bạn đang tìm kiểu đồ gì thì nhắn tiệm nhé.</p><a class="nut" href="ho-tro.html#lien-he">Nhắn tiệm</a>'; return; }
     trong.innerHTML = window.CHUNG.dayTrong + `
       <h2>Dây phơi trống trơn</h2><p>${coTim ? 'Không có món nào khớp với chữ bạn gõ. Thử gõ ngắn hơn, ví dụ “caro” hay “túi”.' : 'Không có món nào khớp hết các mục đang lọc. Bỏ bớt một mục là có thôi.'}</p><button class="nut" type="button" data-bo>Bỏ hết bộ lọc</button>`;
   }

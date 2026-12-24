@@ -62,11 +62,12 @@
     vuong: (x, y, g) => `<g transform="translate(${x} ${y}) rotate(${g})"><rect x="-36" y="-26" width="72" height="52" rx="8" fill="#B9742A"/><rect x="-34" y="-25" width="68" height="47" rx="7" fill="#E5AA5B"/><path d="M-26-15H26M-26-2H26M-26 11H26" stroke="#C98B3C" stroke-width="4" stroke-linecap="round"/>${[[-20, -9], [2, -8], [20, 4], [-8, 5], [12, 17], [-24, 16]].map(([a, b]) => `<rect x="${a}" y="${b}" width="5" height="5" fill="#fff" transform="rotate(20 ${a} ${b})"/>`).join('')}</g>`
   };
 
-  /* Nắp hộp bánh, nhìn từ trên xuống */
+  /* Nắp hộp bánh, nhìn từ trên xuống. Trên nắp in tên tiệm (bỏ đuôi "'s shop"), tên dài quá một nửa vòng nắp thì thôi. */
+  const tenNap = window.TIEM.ten.replace(/['’]s( shop)?$/i, '').toLocaleUpperCase('vi').replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const napHop = `<svg viewBox="-262 -262 524 524" aria-hidden="true" focusable="false"><defs><path id="nap-tren" d="M-178 0A178 178 0 0 1 178 0"/><path id="nap-duoi" d="M-203 0A203 203 0 0 0 203 0"/></defs>
     <circle r="256" fill="#1F3D8C"/><circle r="250" fill="#3F67CE"/><circle r="241" fill="#2F55B8"/>
     ${Array.from({ length: 48 }, (_, i) => `<path d="M-14.5-226A15 15 0 0 0 14.5-226" fill="none" stroke="#fff" stroke-width="3" transform="rotate(${i * 7.5})"/><circle cy="-229" r="2.6" fill="#FFE38F" transform="rotate(${i * 7.5})"/>`).join('')}
-    <g fill="#FFE38F" font-family="Calistoga, serif" font-size="35" text-anchor="middle" letter-spacing="2.5"><text><textPath href="#nap-tren" startOffset="50%">BÁNH QUY BƠ TIỆM CÚC</textPath></text><text font-size="26"><textPath href="#nap-duoi" startOffset="50%">0 GRAM BÁNH, 100% CÚC</textPath></text></g>
+    <g fill="#FFE38F" font-family="Calistoga, serif" font-size="35" text-anchor="middle" letter-spacing="2.5"><text><textPath href="#nap-tren" startOffset="50%">BÁNH QUY BƠ ${tenNap.length <= 9 ? tenNap : 'NHÀ LÀM'}</textPath></text><text font-size="26"><textPath href="#nap-duoi" startOffset="50%">0 GRAM BÁNH, 100% CÚC</textPath></text></g>
     <circle r="152" fill="#FFE38F"/><circle r="152" fill="none" stroke="#fff" stroke-width="5"/><circle r="143" fill="none" stroke="#E5412D" stroke-width="2.5" stroke-dasharray="7 6"/>
     ${banh.xoan(-46, -58, -14)}${banh.tron(66, -52, 8)}${banh.vong(58, 56, 0)}${banh.vuong(-56, 48, -18)}
     ${hoaMi(4, 2, 27, 10)}${hoaMi(-112, -4, 19, 0)}${hoaMi(4, 108, 21, 20)}${hoaMi(116, 6, 17, 5)}${hoaMi(12, -114, 18, 0)}
