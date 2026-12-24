@@ -79,7 +79,7 @@
   const laChu = T.banMau || KHO.XEM_THU || !!KHO.doc('chu', 0);
   const mocNho = '<svg viewBox="0 0 28 22" aria-hidden="true"><path d="M14 9V7.6C14 6 16.6 6 16.6 3.8A2.6 2.6 0 0 0 11.4 3.6M14 9L26 17.4C27 18.2 26.6 19.6 25.4 19.6H2.6C1.4 19.6 1 18.2 2 17.4Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const loiChu = laChu ? `<a class="loi-chu" href="treo-do.html"${dangO === 'treo-do.html' ? ' aria-current="page"' : ''}>${mocNho}Treo đồ</a>` : '';
-  const dangTen = T.ten.length > 18 ? ' ten-dai' : T.ten.length > 10 ? ' ten-vua' : '';
+  const dangTen = T.ten.length > 18 || /\S{10}/.test(T.ten) ? ' ten-dai' : T.ten.length > 10 ? ' ten-vua' : '';
 
   function dauTrang() {
     document.body.insertAdjacentHTML('afterbegin', `

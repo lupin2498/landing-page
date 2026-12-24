@@ -97,7 +97,8 @@ button { cursor: pointer; }
   .ten { font-size: 24px; }
   .ten-dai { font-size: 17px; }
 }
-@media (max-width: 460px) { .ten-vua { font-size: 21px; line-height: .98; white-space: normal; max-width: 5.6em; } }
+@media (max-width: 460px) { .ten-vua { font-size: 21px; line-height: .98; white-space: normal; text-wrap: balance; } } /* đủ chỗ thì một dòng, chật thì xuống dòng */
+@media (max-width: 400px) { .dau { gap: 10px; } .ten { gap: 8px; } .ten-vua { font-size: 20px; } }
 @media (max-width: 350px) { .dau { gap: 9px; } .ten { gap: 7px; font-size: 21px; } .ten .cuc { width: 28px; height: 31px; } .ten-vua { font-size: 19px; } .ten-dai { font-size: 14.5px; } .dau-mo { padding: 0; } }
 @media (min-width: 1181px) { .menu { display: none !important; } }
 .menu .loi-chu { gap: 14px; min-height: 0; padding: 16px 0; border-radius: 0; box-shadow: none; white-space: normal; }
@@ -351,6 +352,7 @@ select:focus-visible { border-radius: 99px; }
 .chan address { font-style: normal; }
 .chan address p { padding: 7px 0; }
 .chan-mau { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 30px; margin-top: 46px; padding-top: 20px; font-size: 15px; color: #E9C9A6; background: repeating-linear-gradient(90deg, #FFE38F55 0 10px, transparent 10px 17px) 0 0 / 100% 2px no-repeat; }
+.chan-mau a { padding-block: 9px; margin-block: -9px; }
 @media (max-width: 640px) { .chan-chi { right: auto; left: -190px; width: 900px; } }
 @media (max-width: 960px) { .chan-luoi { grid-template-columns: 1fr 1fr; } .chan-dau, .chan address { grid-column: 1 / -1; } .chan { padding-top: 116px; } }
 

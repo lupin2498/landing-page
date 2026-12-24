@@ -23,6 +23,8 @@ window.TIEM = {
   /* Kho GitHub chứa trang này, dạng 'tên-tài-khoản/tên-kho'. Trang Treo đồ ghi đồ mới vào đây để khách nào cũng thấy.
      Trang chạy ở địa chỉ tên-tài-khoản.github.io thì tự nhận ra, dòng này để dùng cho tên miền riêng. */
   khoGitHub: 'lupin2498/landing-page',
+  /* Nhánh mà trang được dựng từ đó. Để trống là nhánh chính của kho. */
+  nhanhGitHub: '',
 
   /* Đang là bản mẫu: hiện dòng nhắc ở chân trang và nút Treo đồ trên đầu trang. Đổi thành false khi mở bán thật. */
   banMau: true
