@@ -7,11 +7,11 @@ window.KHO.san(function () {
   const { HANG, LOAI, DIP, SIZE } = window;
 
   const LOI = {
-    '': ['Cả tiệm đang treo ở đây', 'Từ áo thun mặc ở nhà đến áo khoác cho ngày lạnh. Món nào cũng được chọn cúc.'],
-    ao: ['Áo', 'Cổ to, tay bồng, dáng rộng, và một chiếc áo thun cho ngày lười.'],
+    '': ['Cả tiệm đang treo ở đây', 'Bấm một món trên dây để xem riêng loại đó. Món nào cũng được chọn cúc.'],
+    ao: ['Áo', 'Chưa biết mặc với gì thì qua Phối đồ vuốt vài cái.'],
     dam: ['Đầm', 'Mặc một chiếc là xong, khỏi nghĩ phối với gì.'],
-    vay: ['Chân váy', 'Một chiếc xếp ly, một chiếc cài cúc. Chiếc nào cũng có túi.'],
-    quan: ['Quần', 'Cạp cao, túi sâu, ngồi xổm được.'],
+    vay: ['Chân váy', 'Thêm một chiếc váy là mấy chiếc áo cũ lại có việc làm.'],
+    quan: ['Quần', 'Đi chợ, đi làm, leo lên xe máy đều tiện.'],
     khoac: ['Khoác ngoài', 'Cho văn phòng lạnh, rạp phim lạnh, và những hôm trời lạnh thật.'],
     ngu: ['Đồ ngủ', 'Mặc ra đầu ngõ mua bánh mì vẫn được.']
   };

@@ -16,7 +16,7 @@ Lúc này món mới chỉ nằm trong trình duyệt của bạn. Muốn khách
 
 **Cắt chưa đẹp** thì có ba nút ngay dưới ảnh: *Tẩy chỗ thừa* để xoá hoặc vẽ lại viền, *Chỉnh chỗ treo* để dời, phóng, xoay, và *Để nguyên ảnh*. Ảnh có người mặc nên để nguyên. Món để nguyên ảnh vẫn bán bình thường nhưng không ướm thử được.
 
-**Một món nhiều màu:** bấm *Thêm màu khác* rồi chọn ảnh của màu đó. **Sửa, xoá:** xuống mục *Đồ đã treo*. Ở đó cũng có ô *Bày kèm 14 món vẽ mẫu*, bỏ chọn khi đã có đủ hàng thật.
+**Một món nhiều màu:** bấm *Thêm màu khác* rồi chọn ảnh của màu đó. **Sửa, xoá:** xuống mục *Đồ đã treo*. Ở đó cũng có ô *Bày kèm 14 món vẽ mẫu*, bỏ chọn khi đã có đủ hàng thật. Khối "Dễ thương là phần nhìn thấy" ở trang chủ nói về một món vẽ mẫu nên cũng ẩn theo.
 
 Ảnh được cắt ngay trên máy bạn, không gửi cho dịch vụ nào.
 
@@ -53,7 +53,7 @@ Trừ tên tiệm, mọi thứ đang là **ví dụ**. Cần làm theo thứ t�
 1. **Thông tin tiệm**: sửa `js/tiem.js` (điện thoại, địa chỉ, Zalo, phí giao).
 2. **Hàng và giá**: treo ảnh thật như trên. Muốn giữ món vẽ mẫu nào thì sửa trong `js/hang.js`.
 3. **Nơi nhận đơn**: làm mục [Nhận đơn](#nhận-đơn). Chưa làm thì khách đặt được nhưng đơn không tới tay ai.
-4. **Chính sách và câu chuyện**: đọc lại `ho-tro.html`, `chuyen-cuc.html` và hai khối "Dễ thương là phần nhìn thấy", "Mua ở tiệm thì yên tâm" trong `index.html`. Chỉ giữ những gì tiệm làm được.
+4. **Chính sách và câu chuyện**: đọc lại `ho-tro.html`, `chuyen-cuc.html` rồi lời giới thiệu đầu trang và khối "Mua ở tiệm thì yên tâm" trong `index.html`. Chỉ giữ những gì tiệm làm được.
 5. **Tắt chế độ bản mẫu**: đổi `banMau: true` thành `false` trong `js/tiem.js`. Dòng nhắc ở chân trang và nút Treo đồ trên đầu trang sẽ ẩn, trang Treo đồ vẫn vào được từ chân trang.
 6. **Hình khi chia sẻ link**: trong `index.html`, đổi `content="anh/chia-se.png"` thành địa chỉ đầy đủ, ví dụ `https://tenmien.vn/anh/chia-se.png`. Facebook và Zalo chỉ nhận địa chỉ đầy đủ.
 

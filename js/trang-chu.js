@@ -86,6 +86,7 @@ window.KHO.san(function () {
     { x: 266, y: 314, c: 'ca-chua', ben: 'p', t: 'Túi sâu 22 cm', p: 'Đút lọt điện thoại, cả loại to.' },
     { x: 280, y: 432, c: 'bac-ha', ben: 'p', t: 'Gấu chừa 3 cm', p: 'Cần dài thêm thì tháo chỉ, xả ra là được.' }
   ];
+  $('.mo-xe').hidden = window.KHO.anMau(); // cất món vẽ mẫu đi thì khối nói về chiếc đầm vẽ này cũng nghỉ
   const mx = $('#mo-xe'), yem = window.HANG_MAU.find(h => h.ma === 'dam-yem-ca-rot');
   const nhom = b => `<ul class="mo-cot ${b === 't' ? 'trai' : 'phai'}">${DIEM.filter(d => d.ben === b).map(d => `<li data-c="${d.c}">${cucSvg(d.c)}<p><b>${d.t}</b>${d.p}</p></li>`).join('')}</ul>`;
   mx.innerHTML = nhom('t') + `<div class="mo-hinh">${window.VE.mon(yem.dang, yem.mau[0].vai, { cuc: null, khung: '62 4 276 462', nhan: 'Hình vẽ đầm yếm Cà Rốt với sáu chi tiết may' }).replace('</svg>', DIEM.map(d => `<g data-diem="${d.c}"><circle cx="${d.x}" cy="${d.y}" r="15" fill="#fff"/>${cuc(d.c, d.x, d.y, 11.5)}</g>`).join('') + '</svg>')}</div>` + nhom('p') + '<svg class="mo-chi" aria-hidden="true" focusable="false"></svg>';
