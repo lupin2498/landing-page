@@ -211,7 +211,7 @@
 .ut-dau h1 { font-size: clamp(33px, 3.7vw, 54px); }
 .ut-dau p { margin-top: 10px; }
 .ut-tu { grid-area: tu; min-width: 0; padding: 20px var(--le) clamp(40px, 5vw, 72px) clamp(24px, 4vw, 64px); }
-.ut-buong { grid-area: buong; position: sticky; top: var(--dau); align-self: start; display: flex; flex-direction: column; height: clamp(580px, calc(100svh - var(--dau)), 900px); overflow: hidden; background: linear-gradient(var(--troi) 0 76%, #A9CFEC 76%); }
+.ut-buong { grid-area: buong; position: sticky; top: var(--dau); align-self: start; display: flex; flex-direction: column; height: clamp(430px, calc(100svh - var(--dau)), 900px); overflow: hidden; background: linear-gradient(var(--troi) 0 76%, #A9CFEC 76%); }
 .ut-san { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 34px 0 0; }
 .ut-san > svg { display: block; height: 100%; max-width: 100%; }
 .ut-san > svg { outline: none; } /* món đang chỉnh đã có khung đứt bao quanh */
@@ -238,7 +238,7 @@
 .ut-san > .ut-khach { width: auto; height: auto; max-height: 100%; } /* khung trắng ôm vừa tấm ảnh, ảnh đứng hay ảnh nằm cũng vậy */
 .ut-khach { background: #fff; box-shadow: 0 0 0 10px #fff, 14px 18px 0 6px #3D0F2424; }
 .ut-san:has(.ut-khach) { padding: 48px 24px 16px; }
-.ut-guong { display: grid; justify-items: center; align-content: center; gap: 22px; width: min(58%, 340px); aspect-ratio: 3 / 4.300; padding: 28px 24px; border: 12px solid #D9A066; border-radius: 200px 200px 18px 18px; background: linear-gradient(118deg, #fff 0 34%, #F1F8FE 34% 46%, #fff 46% 52%, #F1F8FE 52%); text-align: center; }
+.ut-guong { display: grid; justify-items: center; align-content: center; gap: 22px; width: min(58%, 340px); aspect-ratio: 3 / 4.3; max-height: 100%; padding: 20px 24px; border: 12px solid #D9A066; border-radius: 200px 200px 18px 18px; background: linear-gradient(118deg, #fff 0 34%, #F1F8FE 34% 46%, #fff 46% 52%, #F1F8FE 52%); text-align: center; }
 .ut-guong p { font-size: 16.5px; line-height: 1.45; }
 .ut-guong b { display: block; margin-bottom: 8px; font: 400 23px/1.25 var(--to); }
 .ut-loai { display: flex; flex-wrap: wrap; gap: 8px; }
