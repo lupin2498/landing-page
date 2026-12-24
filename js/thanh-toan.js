@@ -9,6 +9,7 @@ window.KHO.san(function () {
   const { $, $$, an, tien, tim, gio, hinhMon, phiGiao, hienBao, tenKhau } = window.CHUNG;
   const { TIEM } = window;
   const cho = $('#dat');
+  const CO_NOI_NHAN = !!(TIEM.noiNhanDon || TIEM.zalo || TIEM.messenger); // chưa có thì báo khách trước khi họ mất công điền
 
   // 34 tỉnh, thành phố từ 1/7/2025. Địa chỉ mới chỉ còn hai cấp: tỉnh thành, rồi phường xã.
   const TINH = ['Hà Nội', 'TP. Hồ Chí Minh', 'Hải Phòng', 'Huế', 'Đà Nẵng', 'Cần Thơ', 'An Giang', 'Bắc Ninh', 'Cà Mau', 'Cao Bằng', 'Đắk Lắk', 'Điện Biên', 'Đồng Nai', 'Đồng Tháp', 'Gia Lai', 'Hà Tĩnh', 'Hưng Yên', 'Khánh Hoà', 'Lai Châu', 'Lạng Sơn', 'Lào Cai', 'Lâm Đồng', 'Nghệ An', 'Ninh Bình', 'Phú Thọ', 'Quảng Ngãi', 'Quảng Ninh', 'Quảng Trị', 'Sơn La', 'Tây Ninh', 'Thái Nguyên', 'Thanh Hoá', 'Tuyên Quang', 'Vĩnh Long'];
@@ -26,7 +27,7 @@ window.KHO.san(function () {
     const o = (ten, nhan, them = '', kieu = 'text') => `<label class="o-dien dien-${ten}" for="o-${ten}">${nhan}<input id="o-${ten}" name="${ten}" type="${kieu}" value="${an(cu[ten])}" ${them} aria-describedby="loi-${ten}"><span class="loi" id="loi-${ten}"></span></label>`;
     const nut = (ten, ds2, chon) => Object.entries(ds2).map(([k, [t, p]]) => `<label class="lua"><input type="radio" name="${ten}" value="${k}"${k === chon ? ' checked' : ''}><span><b>${t}</b>${p}${ten === 'giao' ? `<i data-phi="${k}"></i>` : ''}</span></label>`).join('');
     cho.className = 'khung dat-khu';
-    cho.innerHTML = `<h1>Gửi cho ai, ở đâu?</h1>
+    cho.innerHTML = `<h1>Gửi cho ai, ở đâu?</h1>${CO_NOI_NHAN ? '' : '<p class="dat-thu">Trang đang chạy thử, đơn gửi từ đây chưa tới tay tiệm.</p>'}
       <form class="dat-luoi" id="don" novalidate>
         <div class="dat-dien">
           <div class="dat-o">
@@ -47,7 +48,7 @@ window.KHO.san(function () {
           <dl><dt>Tiền hàng</dt><dd data-hang></dd><dt data-ten-giao></dt><dd data-phi-giao></dd><dt class="cong">Tổng</dt><dd class="cong" data-tong aria-live="polite"></dd></dl>
           <button class="nut" type="submit">Gửi đơn</button>
           <p class="loi" data-loi-gui role="alert"></p>
-          <p>Tiệm gọi xác nhận trước khi gửi hàng.</p>
+          ${CO_NOI_NHAN ? '<p>Tiệm gọi xác nhận trước khi gửi hàng.</p>' : ''}
         </aside>
       </form>`;
     const f = $('#don');

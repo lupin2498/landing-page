@@ -1,9 +1,9 @@
 /* Nhận đơn từ trang web vào Google Sheet và báo qua thư.
    Cách gắn: xem README.md, mục "Nhận đơn". */
 
-// Địa chỉ trang web, ví dụ 'https://ten-cua-ban.github.io/landing-page'.
-// Điền vào thì đồ treo bằng ảnh chụp cũng được dò giá, không phải chép giá sang đây.
-var TRANG_WEB = '';
+// Địa chỉ trang web, nhờ nó mà đồ treo bằng ảnh chụp cũng được dò giá, không phải chép giá sang đây.
+// Dùng tên miền riêng thì đổi lại. Để trống thì chỉ dò giá theo bảng GIA bên dưới.
+var TRANG_WEB = 'https://lupin2498.github.io/landing-page';
 
 // Phải giống giá trong js/hang.js và phí giao trong js/tiem.js. Dùng để dò lại tiền,
 // vì số tiền gửi lên là do trình duyệt của khách tính.
@@ -70,9 +70,10 @@ function doPost(e) {
 // Giá của đồ treo bằng ảnh chụp, đọc từ chính trang web rồi nhớ trong 5 phút
 function giaTuTreo() {
   if (!TRANG_WEB) return {};
-  var nho = CacheService.getScriptCache(), cu = nho.get('gia'), gia = {};
-  if (cu) return JSON.parse(cu);
-  try {
+  var gia = {};
+  try { // không đọc được giá thì đơn vẫn phải ghi, cột "Dò tiền" sẽ nhắc xem lại
+    var nho = CacheService.getScriptCache(), cu = nho.get('gia');
+    if (cu) return JSON.parse(cu);
     var t = UrlFetchApp.fetch(TRANG_WEB.replace(/\/+$/, '') + '/du-lieu/hang-moi.js').getContentText();
     JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)).mon.forEach(function (m) { gia[m.ma] = m.gia; });
     nho.put('gia', JSON.stringify(gia), 300);

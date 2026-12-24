@@ -2,7 +2,7 @@
 
 Trang web bán quần áo nữ. Món nào cũng có một chiếc cúc khác những chiếc còn lại, khách tự chọn chiếc đó trong hộp bánh quy, và chiếc cúc theo khách qua mọi trang.
 
-Trang tĩnh, không cần cài gì. Mở `index.html` là xem được.
+Trang tĩnh, không cần cài gì. Mở `index.html` là xem được. Địa chỉ công khai, sau khi bật [GitHub Pages](#đưa-lên-mạng-bằng-github-pages): https://lupin2498.github.io/landing-page/
 
 ## Treo đồ mới bằng ảnh chụp
 
@@ -55,7 +55,7 @@ Trừ tên tiệm, mọi thứ đang là **ví dụ**. Cần làm theo thứ t�
 3. **Nơi nhận đơn**: làm mục [Nhận đơn](#nhận-đơn). Chưa làm thì khách đặt được nhưng đơn không tới tay ai.
 4. **Chính sách và câu chuyện**: đọc lại `ho-tro.html`, `chuyen-cuc.html` rồi lời giới thiệu đầu trang và khối "Mua ở tiệm thì yên tâm" trong `index.html`. Chỉ giữ những gì tiệm làm được.
 5. **Tắt chế độ bản mẫu**: đổi `banMau: true` thành `false` trong `js/tiem.js`. Dòng nhắc ở chân trang và nút Treo đồ trên đầu trang sẽ ẩn, trang Treo đồ vẫn vào được từ chân trang.
-6. **Hình khi chia sẻ link**: trong `index.html`, đổi `content="anh/chia-se.png"` thành địa chỉ đầy đủ, ví dụ `https://tenmien.vn/anh/chia-se.png`. Facebook và Zalo chỉ nhận địa chỉ đầy đủ.
+6. **Nếu dùng tên miền riêng**: đổi địa chỉ ở hai dòng `og:url` và `og:image` trong `index.html`, để Facebook và Zalo hiện đúng hình khi chia sẻ link. Địa chỉ phải viết đầy đủ, có `https://`.
 
 Đổi tên tiệm thì sửa `ten` trong `js/tiem.js`, rồi tìm và thay chữ "Doleres's shop" trong các tệp `.html` (tên trên thẻ trình duyệt và phần mô tả). Hình `anh/chia-se.png` cũng có tên tiệm, cần làm hình khác.
 
@@ -74,7 +74,7 @@ Chọn một trong hai cách.
 Tên nút trong ngoặc là bản tiếng Anh, bản tiếng Việt của Google có thể ghi hơi khác.
 
 1. Tạo một Google Sheet mới, vào **Tiện ích mở rộng > Apps Script** (Extensions > Apps Script).
-2. Xoá hết chữ có sẵn, dán toàn bộ tệp `google-sheet/nhan-don.gs` vào. Điền địa chỉ trang web vào `TRANG_WEB` ở đầu tệp để đoạn mã tự dò giá của đồ treo bằng ảnh, rồi bấm lưu.
+2. Xoá hết chữ có sẵn, dán toàn bộ tệp `google-sheet/nhan-don.gs` vào. Kiểm tra `TRANG_WEB` ở đầu tệp đúng địa chỉ trang web, đoạn mã dựa vào đó để dò giá của đồ treo bằng ảnh, rồi bấm lưu.
 3. Bấm **Triển khai > Tuỳ chọn triển khai mới** (Deploy > New deployment), chọn loại **Ứng dụng web** (Web app). Mục *Thực thi với tư cách* (Execute as) chọn **Tôi** (Me), mục *Người có quyền truy cập* (Who has access) chọn **Bất kỳ ai** (Anyone).
 4. Google hỏi quyền ghi vào Sheet, gửi thư và mở trang web của tiệm: chọn tài khoản của bạn. Nếu hiện cảnh báo "ứng dụng chưa được xác minh" thì bấm **Nâng cao** (Advanced) rồi đi tiếp. Cảnh báo này hiện vì đoạn mã nằm trong tài khoản của riêng bạn, Google chưa duyệt.
 5. Chép địa chỉ kết thúc bằng `/exec`, dán vào `noiNhanDon` trong `js/tiem.js`.
@@ -88,7 +88,7 @@ Trang không thu tiền trực tuyến. Khách trả khi nhận hàng, hoặc ch
 
 ## Đưa lên mạng bằng GitHub Pages
 
-Vào **Settings > Pages** của kho này, mục *Source* chọn **Deploy from a branch**, chọn nhánh và thư mục `/ (root)`, bấm **Save**. Vài phút sau có địa chỉ.
+Vào [Settings > Pages](https://github.com/lupin2498/landing-page/settings/pages) của kho này, mục *Source* chọn **Deploy from a branch**, mục *Branch* chọn `main` và `/ (root)`, bấm **Save**. Vài phút sau trang chạy ở https://lupin2498.github.io/landing-page/. Từ đó, cứ có thay đổi trên nhánh `main` là trang tự dựng lại.
 
 Chỗ khác như Netlify, Cloudflare Pages hay hosting thường: tải nguyên cả thư mục lên là chạy.
 

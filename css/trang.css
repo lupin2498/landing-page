@@ -215,6 +215,7 @@ legend span { font-weight: 500; }
 }
 
 /* ---------- đặt hàng ---------- */
+.dat-thu { width: fit-content; max-width: 100%; margin-top: 16px; padding: 12px 18px 13px; border-radius: 12px; background: var(--bo); font-weight: 700; }
 .dat-luoi { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: clamp(28px, 5vw, 72px); align-items: start; margin-top: 22px; }
 .dat-o { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
 .o-dien { display: block; }

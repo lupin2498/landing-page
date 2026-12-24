@@ -54,6 +54,7 @@ window.KHO.san(function () {
   function toi(i, n, lau = 420) {
     const t = truot[i], so = HANG2[i].length, dich = (n + DEM) * rong(t), dau = t.scrollLeft;
     chon[i] = (n + so) % so; veKet();
+    clearTimeout(dung[i]); // lần vuốt trước còn đang chờ chốt món thì bỏ, kẻo nó chốt nhầm món giữa đường
     cancelAnimationFrame(dangTruot[i]); dangTruot[i] = 0;
     if (itDong.matches) return veDung(i);
     t.style.scrollSnapType = 'none';
