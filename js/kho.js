@@ -119,10 +119,10 @@
   else {
     const nho = doc('chung', null), hoiLai = docChung().then(g => {
       if (!g) return;
-      const cu = JSON.stringify(nho && { an: nho.an, mon: day(nho.mon, 2000).map(sach) });
+      const van = k => JSON.stringify([!!k.an, day(k.mon, 2000).map(sach).filter(Boolean).sort((a, b) => a.ma < b.ma ? -1 : 1)]); // kho trả hàng theo thứ tự khác bản đã nhớ
       ghi('chung', g);
       if (!xong) { nhanChung(g); return; }
-      if (JSON.stringify({ an: g.an, mon: g.mon.map(sach) }) !== cu) document.dispatchEvent(new CustomEvent('tiem:hang-moi-ve', { detail: g }));
+      if (!nho || van(g) !== van(nho)) document.dispatchEvent(new CustomEvent('tiem:hang-moi-ve', { detail: g }));
     }).catch(() => {});
     if (nho) nhanChung(nho); else viec.push(Promise.race([hoiLai, new Promise(r => setTimeout(r, 5000))]));
   }
